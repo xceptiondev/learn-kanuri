@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+dist/
+*.keystore
+*.jks
+*.p8
+*.p12
+*.pem
+google-services.json
+credentials.json
+.env
+.env.*
+!.env.example
+supabase/.temp/
