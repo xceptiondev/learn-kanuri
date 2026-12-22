@@ -6,15 +6,24 @@ updates:
       interval: monthly
     open-pull-requests-limit: 5
     ignore:
-      # Major upgrades (and Expo SDK upgrades) are planned by hand: Expo pins
-      # compatible versions of React Native and its modules per SDK.
+      # Expo pins a matched set of React Native packages per SDK. They must be
+      # upgraded together with `npx expo install --fix` / an SDK upgrade, never
+      # one by one (a Dependabot bump of react-native 0.88→0.89 broke the build).
+      - dependency-name: 'expo'
+      - dependency-name: 'expo-*'
+      - dependency-name: '@expo/*'
+      - dependency-name: 'react'
+      - dependency-name: 'react-dom'
+      - dependency-name: 'react-native'
+      - dependency-name: 'react-native-*'
+      - dependency-name: '@react-native/*'
+      - dependency-name: 'jest-expo'
+      - dependency-name: 'nativewind'
+      - dependency-name: 'typescript'
+      - dependency-name: '@types/node'
+      # Other major upgrades are planned by hand.
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
-      - dependency-name: '@types/node'
-        update-types: ['version-update:semver-major', 'version-update:semver-minor']
-    groups:
-      expo:
-        patterns: ['expo*', '@expo/*', 'react-native*', 'react', 'react-dom']
   - package-ecosystem: github-actions
     directory: /
     schedule:
