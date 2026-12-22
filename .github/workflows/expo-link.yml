@@ -1,0 +1,41 @@
+# One-off: checks the EXPO_TOKEN secret and links this app to its Expo project.
+# Runs only on the temporary `expo-link` branch; it prints the changes to make
+# in app.json, which are then committed by hand. Never prints the token.
+name: Expo link (one-off)
+
+on:
+  push:
+    branches: [expo-link]
+
+permissions:
+  contents: read
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EXPO_NO_TELEMETRY: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Check the token is set
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then echo "::error::EXPO_TOKEN secret is missing"; exit 1; fi
+      - name: Which Expo account does the token belong to?
+        run: npx --yes eas-cli@28.5.0 whoami
+      - name: Create or link the Expo project
+        run: npx --yes eas-cli@28.5.0 init --non-interactive --force
+      - name: Show the app.json changes to commit
+        run: git diff -- app.json
