@@ -53,13 +53,24 @@
           "imageWidth": 76
         }
       ],
-      ["expo-sqlite", { "enableFTS": true }],
+      [
+        "expo-sqlite",
+        {
+          "enableFTS": true
+        }
+      ],
       "expo-asset",
       "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "owner": "baumars-team",
+    "extra": {
+      "eas": {
+        "projectId": "4441aae8-6d8c-4958-9985-c24c5837aa75"
+      }
     }
   }
 }
