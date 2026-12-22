@@ -1,0 +1,91 @@
+# Runs on every pull request and on main (SPEC §6.8).
+# Actions are pinned to full commit SHAs (supply-chain hardening); the tag is in the comment.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mobile:
+    name: Mobile app (types, lint, tests, bundle)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      EXPO_NO_TELEMETRY: 1
+      EXPO_OFFLINE: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Typecheck (app + tests)
+        run: npm run typecheck
+      - name: Lint (incl. eslint-plugin-security)
+        run: npx eslint . --max-warnings 0
+      - name: Unit, component and database tests
+        run: npm run test:ci
+      - name: Content pack manifest matches the seed file
+        run: |
+          npm run build:pack
+          git diff --exit-code -- assets/content src/content/manifest.ts
+      - name: Runtime dependency audit (fail on critical)
+        run: npm run audit:runtime
+      - name: Android bundle compiles
+        run: npx expo export --platform android --output-dir dist
+
+  database:
+    name: Database access rules (RLS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run RLS acceptance tests
+        run: |
+          out=$(./scripts/test-rls.sh)
+          echo "$out"
+          test "$(echo "$out" | grep -c PASS)" -eq 11
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,81 @@
+{
+  "common": {
+    "continue": "Continue",
+    "back": "Back",
+    "cancel": "Cancel",
+    "done": "Done",
+    "comingSoon": "Coming soon",
+    "placeholderNotice": "Sample content: real Kanuri words are being checked by language reviewers and will appear here soon."
+  },
+  "onboarding": {
+    "welcomeTitle": "Learn Kanuri",
+    "welcomeBody": "Learn the Kanuri language with lessons, a dictionary, phrases and stories. Everything works offline.",
+    "start": "Get started",
+    "ageTitle": "How old is the learner?",
+    "ageBody": "Type the learner's age. We use it only to choose the right experience, and we keep only the age group on this phone.",
+    "ageLabel": "Age in years",
+    "ageEmpty": "Please type an age.",
+    "ageInvalid": "Please type an age using numbers only.",
+    "ageRange": "Please type an age between 3 and 120.",
+    "nameTitle": "What should we call this learner?",
+    "nameBody": "A nickname is enough. It stays on this phone.",
+    "nameLabel": "Nickname (optional)",
+    "avatarLabel": "Choose a picture",
+    "modeTitle": "What would you like to do?",
+    "modeNewcomer": "Learn useful phrases",
+    "modeNewcomerHint": "For visitors, health and NGO workers, and new learners",
+    "modeReader": "Read and write Kanuri",
+    "modeReaderHint": "For Kanuri speakers learning to read and write",
+    "defaultNickname": "Learner"
+  },
+  "gate": {
+    "title": "For grown-ups",
+    "body": "Please ask a grown-up to answer this question.",
+    "question": "What is {{a}} times {{b}}?",
+    "answerLabel": "Answer in numbers",
+    "check": "Check",
+    "wrong": "That's not right. Please try again.",
+    "locked": "Too many tries. Please wait {{seconds}} seconds."
+  },
+  "tabs": {
+    "home": "Home",
+    "learn": "Learn",
+    "dictionary": "Dictionary",
+    "phrases": "Phrases",
+    "profile": "Profile"
+  },
+  "home": {
+    "greeting": "Welcome, {{name}}",
+    "wordOfDay": "Word of the day",
+    "contentMissing": "Content couldn't be loaded. Please reinstall the app or check for an update."
+  },
+  "kids": {
+    "title": "Hello, {{name}}!",
+    "words": "Words",
+    "stories": "Stories",
+    "grownUps": "Grown-ups"
+  },
+  "profiles": {
+    "title": "Who is learning?",
+    "add": "Add a learner",
+    "switchTo": "Switch to {{name}}",
+    "current": "Learning now",
+    "limit": "This phone already has the most learners allowed.",
+    "delete": "Remove this learner",
+    "deleteConfirm": "Remove {{name}} and their progress from this phone? This can't be undone."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "App language",
+    "profiles": "Learners on this phone",
+    "about": "About",
+    "scriptTest": "Script display test",
+    "privacy": "Privacy: learners under 18 never have accounts. Their progress stays on this phone and is never sent anywhere."
+  },
+  "groups": {
+    "kids": "Kids",
+    "teen": "Teen learner",
+    "newcomer": "Useful phrases",
+    "reader": "Read and write"
+  }
+}

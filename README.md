@@ -2,7 +2,7 @@
 
 A secure, offline-first Kanuri language-learning app for the Kanuri community: lessons, dictionary, phrasebook with audio, proverbs and stories, and moderated community pronunciations.
 
-**Status: Phase 0 (planning and security design) — awaiting review.** No app code yet, by design.
+**Status: Phase 1 (app shell, onboarding, profiles, parent gate, offline content) — awaiting review.** See `docs/PHASE1_NOTES.md`.
 
 ## Start here
 1. `docs/SPEC.md` — the full specification every phase must meet
@@ -10,6 +10,15 @@ A secure, offline-first Kanuri language-learning app for the Kanuri community: l
 3. `docs/SECURITY.md` — threat model and incident runbook
 4. `docs/DPIA.md` — data protection impact assessment (draft, needs legal review)
 5. `docs/COMPLIANCE.md` — requirement → implementation → evidence
+
+## Mobile app
+```bash
+cd apps/mobile
+npm ci
+npm run typecheck && npx eslint . && npm test   # same checks as CI
+npx expo start                                   # dev server
+```
+Content: edit `content/seed/pack-v1.json`, then `npm run build:pack` (validates, copies, updates the checksum).
 
 ## Database and access rules
 `supabase/migrations/0001_init.sql` defines every table with Row Level Security forced on.

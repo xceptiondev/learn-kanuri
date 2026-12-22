@@ -1,0 +1,176 @@
+{
+  "format": "learn-kanuri-pack",
+  "version": 1,
+  "entries": [
+    {
+      "id": "w001",
+      "kind": "word",
+      "kanuri": "[KANURI: hello]",
+      "english": "hello",
+      "category": "greetings",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w002",
+      "kind": "phrase",
+      "kanuri": "[KANURI: good morning]",
+      "english": "good morning",
+      "category": "greetings",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w003",
+      "kind": "phrase",
+      "kanuri": "[KANURI: good evening]",
+      "english": "good evening",
+      "category": "greetings",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w004",
+      "kind": "phrase",
+      "kanuri": "[KANURI: thank you]",
+      "english": "thank you",
+      "category": "greetings",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w005",
+      "kind": "word",
+      "kanuri": "[KANURI: goodbye]",
+      "english": "goodbye",
+      "category": "greetings",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w006",
+      "kind": "word",
+      "kanuri": "[KANURI: mother]",
+      "english": "mother",
+      "category": "family",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w007",
+      "kind": "word",
+      "kanuri": "[KANURI: father]",
+      "english": "father",
+      "category": "family",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w008",
+      "kind": "word",
+      "kanuri": "[KANURI: child]",
+      "english": "child",
+      "category": "family",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w009",
+      "kind": "word",
+      "kanuri": "[KANURI: friend]",
+      "english": "friend",
+      "category": "family",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w010",
+      "kind": "word",
+      "kanuri": "[KANURI: one]",
+      "english": "one",
+      "category": "numbers",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w011",
+      "kind": "word",
+      "kanuri": "[KANURI: two]",
+      "english": "two",
+      "category": "numbers",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w012",
+      "kind": "word",
+      "kanuri": "[KANURI: three]",
+      "english": "three",
+      "category": "numbers",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w013",
+      "kind": "word",
+      "kanuri": "[KANURI: water]",
+      "english": "water",
+      "category": "market",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w014",
+      "kind": "word",
+      "kanuri": "[KANURI: bread]",
+      "english": "bread",
+      "category": "market",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w015",
+      "kind": "phrase",
+      "kanuri": "[KANURI: how much?]",
+      "english": "how much?",
+      "category": "market",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w016",
+      "kind": "word",
+      "kanuri": "[KANURI: clinic]",
+      "english": "clinic",
+      "category": "health",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "w017",
+      "kind": "word",
+      "kanuri": "[KANURI: help]",
+      "english": "help",
+      "category": "health",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    }
+  ]
+}
