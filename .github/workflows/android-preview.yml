@@ -51,7 +51,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
+          # No Gradle cache here: the Android project is generated later by `expo prebuild`.
 
       - run: npm ci --no-audit --no-fund
 
