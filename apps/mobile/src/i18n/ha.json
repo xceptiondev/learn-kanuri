@@ -1,0 +1,81 @@
+{
+  "common": {
+    "continue": "",
+    "back": "",
+    "cancel": "",
+    "done": "",
+    "comingSoon": "",
+    "placeholderNotice": ""
+  },
+  "onboarding": {
+    "welcomeTitle": "",
+    "welcomeBody": "",
+    "start": "",
+    "ageTitle": "",
+    "ageBody": "",
+    "ageLabel": "",
+    "ageEmpty": "",
+    "ageInvalid": "",
+    "ageRange": "",
+    "nameTitle": "",
+    "nameBody": "",
+    "nameLabel": "",
+    "avatarLabel": "",
+    "modeTitle": "",
+    "modeNewcomer": "",
+    "modeNewcomerHint": "",
+    "modeReader": "",
+    "modeReaderHint": "",
+    "defaultNickname": ""
+  },
+  "gate": {
+    "title": "",
+    "body": "",
+    "question": "",
+    "answerLabel": "",
+    "check": "",
+    "wrong": "",
+    "locked": ""
+  },
+  "tabs": {
+    "home": "",
+    "learn": "",
+    "dictionary": "",
+    "phrases": "",
+    "profile": ""
+  },
+  "home": {
+    "greeting": "",
+    "wordOfDay": "",
+    "contentMissing": ""
+  },
+  "kids": {
+    "title": "",
+    "words": "",
+    "stories": "",
+    "grownUps": ""
+  },
+  "profiles": {
+    "title": "",
+    "add": "",
+    "switchTo": "",
+    "current": "",
+    "limit": "",
+    "delete": "",
+    "deleteConfirm": ""
+  },
+  "settings": {
+    "title": "",
+    "language": "",
+    "profiles": "",
+    "about": "",
+    "scriptTest": "",
+    "privacy": ""
+  },
+  "groups": {
+    "kids": "",
+    "teen": "",
+    "newcomer": "",
+    "reader": ""
+  }
+}

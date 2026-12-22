@@ -1,0 +1,39 @@
+# Maestro end-to-end flow (run on a device or emulator with: maestro test e2e/onboarding.yaml)
+# Covers: neutral age screen, kids profile, parent gate, adding an adult learner.
+appId: ng.learnkanuri.app
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: start
+- tapOn:
+    id: age-continue
+- assertVisible: 'Please type an age.'
+- tapOn:
+    id: age-input
+- inputText: '9'
+- tapOn:
+    id: age-continue
+- tapOn:
+    id: nickname-input
+- inputText: 'Amina'
+- tapOn:
+    id: name-continue
+- assertVisible: 'Hello, Amina!'
+- assertVisible: 'Word of the day'
+- tapOn:
+    id: grown-ups
+- assertVisible: 'For grown-ups'
+# Wrong answers three times lock the gate
+- tapOn:
+    id: gate-answer
+- inputText: '1'
+- tapOn:
+    id: gate-check
+- inputText: '2'
+- tapOn:
+    id: gate-check
+- inputText: '3'
+- tapOn:
+    id: gate-check
+- assertVisible: 'Too many tries.*'

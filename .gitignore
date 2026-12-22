@@ -12,3 +12,12 @@ credentials.json
 .env.*
 !.env.example
 supabase/.temp/
+# Generated native projects (Continuous Native Generation) and build output
+android/
+ios/
+apps/mobile/android/
+apps/mobile/ios/
+apps/mobile/dist/
+apps/mobile/coverage/
+apps/mobile/.expo/
+apps/mobile/expo-env.d.ts

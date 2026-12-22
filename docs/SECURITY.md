@@ -104,3 +104,21 @@ Controls: `.env.example` only in git; gitleaks pre-commit + CI; key rotation doc
 ## 8. Responsible disclosure
 
 Report vulnerabilities to `security@<project-domain>` (placeholder until D2 is decided). We acknowledge within 5 working days and don't take legal action against good-faith research that avoids user data and service disruption. No bug bounty at launch.
+
+## 9. Phase 1 additions
+
+**New controls**
+- Parent gate: arithmetic in words, CSPRNG-generated (`expo-crypto`, rejection sampling), 3 attempts then 30 s lockout, 2-minute unlock window kept only in memory.
+- Onboarding state (age band) kept in memory, never in route parameters, so links can't skip the age screen.
+- `+native-intent.tsx`: links opened from outside the app can't reach inner screens (allow-list is empty until Phase 5 auth links).
+- Gate `next` parameter checked against an allow-list.
+- Content packs: SHA-256 + zod schema + version check before import; import is one exclusive transaction, so a failed import leaves old content intact.
+- Android: Auto Backup off; 13 permissions blocked (incl. `com.google.android.gms.permission.AD_ID`); release builds have no cleartext.
+- CI: actions pinned to commit SHAs, `persist-credentials: false`, read-only token, gitleaks, lint with `eslint-plugin-security` at zero warnings.
+
+**Accepted risks (reviewed 2026-12-22)**
+| Finding | Why accepted | Revisit |
+|---|---|---|
+| `npm audit`: moderate `glob`/`minimatch`, high `plist` (recursion in binary plist parser) | Build-time tools used by Expo's config plugins and CLI; not shipped in the app; inputs are our own files | Each Expo SDK update; CI fails on any *critical* runtime finding |
+| Web build uses a non-exclusive SQLite transaction | Web is only used for local previews, never shipped | — |
+| Parent gate can be passed by an older child who knows multiplication | Industry-standard "neutral" gate (Play Families); real protection is that minors have no accounts and no data leaves the phone | Phase 7 accessibility/i18n review |
