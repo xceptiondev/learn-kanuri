@@ -49,6 +49,12 @@ jobs:
         run: npm run audit:runtime
       - name: Android bundle compiles
         run: npx expo export --platform android --output-dir dist
+      - name: No server secrets in the app bundle (anyone can unzip an APK)
+        run: |
+          if grep -raElq 'sb_secret_[A-Za-z0-9]|-----BEGIN [A-Z ]*PRIVATE KEY' dist; then
+            echo "::error::A server secret was found in the app bundle. Remove it and rotate the key."
+            exit 1
+          fi
 
   database:
     name: Database access rules (RLS)
