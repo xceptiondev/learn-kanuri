@@ -11,7 +11,7 @@ export default function MainLayout() {
 
   return (
     <Tabs
-      backBehavior="firstRoute" // Back from any tab returns Home; Back on Home exits the app
+      backBehavior="fullHistory" // Back retraces the tabs the user visited, in order; Home exits (useExitOnBack)
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: p.tabActive,

@@ -8,8 +8,10 @@ import { useProfiles } from '../../profiles/ProfileContext';
 import { avatarGlyph } from '../../ui/avatar';
 import { AppText, Button, Card, Hero, Screen, SectionTitle, StatChip, Tile } from '../../ui/components';
 import { usePalette } from '../../ui/theme';
+import { useExitOnBack } from '../../navigation/useExitOnBack';
 
 export default function Home() {
+  useExitOnBack();
   const { t } = useTranslation();
   const { active } = useProfiles();
   const { entry } = useWordOfDay();
