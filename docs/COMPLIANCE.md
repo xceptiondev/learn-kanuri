@@ -6,7 +6,7 @@ Updated at the end of every phase. Status: ⬜ planned · 🟨 in progress · �
 |---|---|---|---|---|---|
 | 0.6 | Traceability file maintained | 0 | This file | — | ✅ |
 | 1 | No invented Kanuri; placeholders | 0–2 | `entries.is_placeholder`; `content/tools/build-pack.mjs` flags placeholders | `data.test.ts` asserts every bundled Kanuri field is a placeholder | ✅ |
-| 2 | targetSdk 36, edge-to-edge, predictive back | 1 | Expo SDK 58 / RN 0.88 defaults; `predictiveBackGestureEnabled` | Prebuild manifest: targetSdk 36, `enableOnBackInvokedCallback=true` | ✅ |
+| 2 | targetSdk 36, edge-to-edge, predictive back | 1 | Expo SDK 58 / RN 0.88 defaults. `predictiveBackGestureEnabled` is **off**: with it on, RN 0.88 never receives Back on Android 13–15 (it registers its handler only on Android 16+), so Back closed the app from every screen (found on a Redmi 12). On Android 16+ RN handles Back through the dispatcher either way. Turn on again once RN supports 13–15. | Prebuild manifest: targetSdk 36, `enableOnBackInvokedCallback=false`; test `backAndRestart.test.tsx` | ✅ |
 | 2 | 16 KB page sizes | 9 | NDK 27 toolchain | Needs Play Console bundle explorer | ⬜ |
 | 2 | Credential Manager, no legacy Google Sign-In | 5 | Module TBD | — | ⬜ |
 | 2 | Minimal permissions, manifest audit | 1, 9 | `android.blockedPermissions` (13 incl. AD_ID) | Prebuild manifest: only INTERNET + VIBRATE; full merged-manifest audit at Phase 9 | 🟨 |
