@@ -4,7 +4,9 @@
  * checks that, after onboarding, nothing is left behind the home screen.
  */
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { renderRouter, testRouter } from 'expo-router/testing-library';
+import { BackHandler } from 'react-native';
 
 jest.mock('expo-localization', () => ({ getLocales: () => [{ languageCode: 'en' }] }));
 jest.mock('expo-sqlite', () => {
@@ -15,7 +17,9 @@ jest.mock('../security/random', () => ({ secureRandomInt: () => 4 }));
 
 import MainLayout from '../app/(main)/_layout';
 import MainHome from '../app/(main)/index';
+import Dictionary from '../app/(main)/dictionary';
 import Learn from '../app/(main)/learn';
+import Phrases from '../app/(main)/phrases';
 import ProfileTab from '../app/(main)/profile';
 import KidsLayout from '../app/kids/_layout';
 import KidsHome from '../app/kids/index';
@@ -46,6 +50,8 @@ const routes = (initial: LearnerProfile[] = []) => ({
   '(main)/_layout': MainLayout,
   '(main)/index': MainHome,
   '(main)/learn': Learn,
+  '(main)/dictionary': Dictionary,
+  '(main)/phrases': Phrases,
   '(main)/profile': ProfileTab,
   'kids/_layout': KidsLayout,
   'kids/index': KidsHome,
@@ -95,15 +101,49 @@ describe('Android Back', () => {
     expect(testRouter.canGoBack()).toBe(false);
   });
 
-  test('on a returning launch, Back from Home exits and other tabs return to Home', async () => {
+  test('Back retraces the sections the user visited, in order, until Home', async () => {
     await renderRouter(routes([adult]), { initialUrl: '/' });
-    expect(screen).toHavePathname('/');
-    expect(testRouter.canGoBack()).toBe(false);
     await fireEvent.press(screen.getByRole('button', { name: 'Learn' }));
+    await act(() => router.navigate('/dictionary'));
+    await act(() => router.navigate('/phrases'));
+    await act(() => router.navigate('/learn'));
     expect(screen).toHavePathname('/learn');
+
+    // Full history, not a jump to Home: learn → phrases → dictionary → learn → home
+    for (const expected of ['/phrases', '/dictionary', '/learn']) {
+      await act(() => testRouter.back());
+      expect(screen).toHavePathname(expected);
+    }
     await act(() => testRouter.back());
     expect(screen).toHavePathname('/');
-    expect(testRouter.canGoBack()).toBe(false);
+  });
+
+  test('only Home closes the app on Back', async () => {
+    const exit = jest.spyOn(BackHandler, 'exitApp').mockImplementation(() => {});
+    type Listener = Parameters<typeof BackHandler.addEventListener>[1];
+    type BackEvent = Parameters<Listener>[0];
+    const listeners: Listener[] = [];
+    const add = jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_e, fn) => {
+      listeners.push(fn);
+      return { remove: () => listeners.splice(listeners.indexOf(fn), 1) };
+    });
+    const pressBack = () => {
+      for (const fn of [...listeners].reverse()) if (fn({} as BackEvent)) return true;
+      return false;
+    };
+
+    await renderRouter(routes([adult]), { initialUrl: '/' });
+    await act(() => router.navigate('/dictionary'));
+    exit.mockClear();
+    await act(() => pressBack());
+    expect(exit).not.toHaveBeenCalled(); // left Dictionary for Home instead of closing
+
+    expect(screen).toHavePathname('/');
+    await act(() => pressBack());
+    expect(exit).toHaveBeenCalledTimes(1); // Back on Home closes the app
+
+    add.mockRestore();
+    exit.mockRestore();
   });
 
   test('adding a learner: Back returns to Learners; finishing lands on their home with no history', async () => {

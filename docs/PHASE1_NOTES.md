@@ -7,7 +7,7 @@ Scope (SPEC §19): navigation, design system, edge-to-edge and predictive back, 
 | Area | Where | Notes |
 |---|---|---|
 | App shell | `apps/mobile` | Expo SDK 58, React Native 0.88, TypeScript strict, Expo Router, NativeWind 4 |
-| Android config | `app.json` | Package `ng.learnkanuri.app` (**placeholder: confirm before first Play upload, it can never change**), predictive back on, Auto Backup off, 13 permissions blocked incl. advertising ID |
+| Android config | `app.json` | Package `ng.learnkanuri.app` (**placeholder: confirm before first Play upload, it can never change**), predictive back off (see COMPLIANCE row 2), Auto Backup off, 13 permissions blocked incl. advertising ID |
 | Design system | `src/ui/` | Sand/indigo/green tokens, 48dp+ touch targets, font scaling up to 2×, TalkBack roles/labels |
 | Fonts | `src/app/_layout.tsx` | Noto Sans (3 weights) + Noto Naskh Arabic, imported per weight |
 | Languages | `src/i18n/` | English complete; `ha.json` has every key **left empty for a human Hausa translator** (falls back to English). Nothing machine-translated |
@@ -60,3 +60,9 @@ Feedback: "not modern and too plain, back button doesn't exit, logo should show 
 - **Design.** Indigo/gold/sand palette with a full dark theme that follows the phone setting, gradient headers with a woven pattern, icons (lucide, ISC, pinned), cards, tiles and empty states. All text/background pairs are AA-checked in tests (`TEXT_PAIRS`).
 - **Android Back.** Screens are grouped behind Expo Router protected routes (`src/navigation/RootNavigator.tsx`). Finishing onboarding or switching learner clears the history, so Back on a home screen exits the app; Back from any tab returns to Home first. Covered by `src/__tests__/navigation.test.tsx` using the real navigator.
 - Kids area moved from `/(kids)` to `/kids` so it no longer shares the `/` address with the main tabs. Adding a learner now starts from the Learners screen (behind the parent gate for minors); the gate no longer sends anyone straight into onboarding.
+
+### Second phone test (23 Dec 2026)
+
+- **Back closed the app from every screen**, and reopening resumed where the learner was. Cause: predictive back was on; on Android 13–15 React Native 0.88 then never receives Back, so Android sent the app to the background. Fix: predictive back off. Not caught by Jest tests because they run JavaScript only — Back must be checked on a real phone for every release.
+- **Back now retraces the learner's path** (full tab history), and only Home / Kids home closes the app.
+- **Welcome screen every start:** a cold start always shows it; after closing with Back on Home, the next open plays it again (`useFreshStartAfterClose`). Switching apps with the phone's Home button resumes where the learner was.

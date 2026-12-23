@@ -8,12 +8,14 @@ import { useProfiles } from '../../profiles/ProfileContext';
 import { avatarGlyph } from '../../ui/avatar';
 import { AppText, Card, Hero, IconCircle, Screen } from '../../ui/components';
 import { colors, usePalette } from '../../ui/theme';
+import { useExitOnBack } from '../../navigation/useExitOnBack';
 
 /**
  * Kids mode (SPEC §3): big friendly buttons, no ads, no links, no sharing, no accounts.
  * The only way out is the Grown-ups button, which opens the parent gate.
  */
 export default function KidsHome() {
+  useExitOnBack();
   const { t } = useTranslation();
   const { active } = useProfiles();
   const { entry } = useWordOfDay();

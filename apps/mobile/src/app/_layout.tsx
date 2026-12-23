@@ -19,6 +19,7 @@ import { getSetting, migrate } from '../db/schema';
 import i18n, { initI18n, pickLanguage } from '../i18n';
 import { RootNavigator } from '../navigation/RootNavigator';
 import { ProfileProvider, useProfiles } from '../profiles/ProfileContext';
+import { useFreshStartAfterClose } from '../navigation/useExitOnBack';
 import { AnimatedSplash } from '../ui/AnimatedSplash';
 import { palettes, usePalette } from '../ui/theme';
 
@@ -47,6 +48,8 @@ function AppShell() {
   const { ready } = useProfiles();
   const [splashDone, setSplashDone] = useState(false);
   const onDone = useCallback(() => setSplashDone(true), []);
+  const replaySplash = useCallback(() => setSplashDone(false), []);
+  useFreshStartAfterClose(replaySplash); // reopened after Back on Home → welcome screen again
   return (
     <View style={{ flex: 1, backgroundColor: palettes.dark.bg }}>
       <RootNavigator />

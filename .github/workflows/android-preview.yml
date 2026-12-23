@@ -55,6 +55,14 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      - name: Test-build version code (rises with every commit, so the phone installs it as an update)
+        # Minutes since 2020 from the commit time: always higher for newer commits, far below
+        # Android's limit. Test builds only; Play builds use EAS's own counter (eas.json).
+        run: |
+          code=$(( ($(git log -1 --format=%ct) - 1577836800) / 60 ))
+          node -e "const f='app.json',j=require('./'+f);j.expo.android.versionCode=$code;require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          echo "versionCode $code"
+
       - name: Generate the Android project from app.json
         run: npx expo prebuild --platform android --no-install --clean
 
