@@ -1,12 +1,14 @@
 import { Redirect, router } from 'expo-router';
+import { MessageCircle, PenLine } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
+import { goHome } from '../../profiles/guards';
 import { useProfiles } from '../../profiles/ProfileContext';
-import { homeRouteFor } from '../../profiles/guards';
 import { lockGate, onboardingDraft } from '../../profiles/session';
 import { modeForBand } from '../../profiles/types';
-import { AppText, Card, Screen } from '../../ui/components';
+import { AppText, Card, IconCircle, PageHero, Screen } from '../../ui/components';
 
 /** Adults only: choose between practical phrases and reading/writing. */
 export default function ModeScreen() {
@@ -28,20 +30,36 @@ export default function ModeScreen() {
     });
     onboardingDraft.clear();
     lockGate();
-    router.replace(homeRouteFor(profile));
+    goHome(profile);
   };
 
+  const options = [
+    { key: 'newcomer' as const, icon: MessageCircle, tone: 'green' as const, title: t('onboarding.modeNewcomer'), hint: t('onboarding.modeNewcomerHint') },
+    { key: 'reader' as const, icon: PenLine, tone: 'gold' as const, title: t('onboarding.modeReader'), hint: t('onboarding.modeReaderHint') },
+  ];
+
   return (
-    <Screen>
-      <AppText variant="title">{t('onboarding.modeTitle')}</AppText>
-      <Card label={t('onboarding.modeNewcomer')} onPress={() => void choose('newcomer')}>
-        <AppText variant="heading">{t('onboarding.modeNewcomer')}</AppText>
-        <AppText variant="muted">{t('onboarding.modeNewcomerHint')}</AppText>
-      </Card>
-      <Card label={t('onboarding.modeReader')} onPress={() => void choose('reader')}>
-        <AppText variant="heading">{t('onboarding.modeReader')}</AppText>
-        <AppText variant="muted">{t('onboarding.modeReaderHint')}</AppText>
-      </Card>
+    <Screen
+      hero={
+        <PageHero
+          title={t('onboarding.modeTitle')}
+          subtitle={t('onboarding.step', { n: 3, total: 3 })}
+          onBack={() => router.back()}
+          backLabel={t('common.back')}
+        />
+      }
+    >
+      {options.map((o) => (
+        <Card key={o.key} label={o.title} onPress={() => void choose(o.key)}>
+          <View className="flex-row items-center gap-4">
+            <IconCircle icon={o.icon} size={56} tone={o.tone} />
+            <View className="flex-1 gap-1">
+              <AppText variant="heading">{o.title}</AppText>
+              <AppText variant="muted">{o.hint}</AppText>
+            </View>
+          </View>
+        </Card>
+      ))}
     </Screen>
   );
 }

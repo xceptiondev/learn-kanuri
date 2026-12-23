@@ -1,11 +1,12 @@
 import { router } from 'expo-router';
+import { Settings, Users } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
 import { needsParentGate } from '../../profiles/guards';
 import { useProfiles } from '../../profiles/ProfileContext';
 import { avatarGlyph } from '../../ui/avatar';
-import { AppText, Button, Card, Screen } from '../../ui/components';
+import { AppText, Hero, ListGroup, ListRow, Screen, SectionTitle } from '../../ui/components';
 
 export default function ProfileTab() {
   const { t } = useTranslation();
@@ -19,21 +20,45 @@ export default function ProfileTab() {
     }
   };
 
-  return (
-    <Screen>
-      <Card>
-        <View className="flex-row items-center gap-3">
-          <Text className="text-4xl" accessibilityElementsHidden importantForAccessibility="no">
+  const hero = (
+    <Hero>
+      <View className="items-center gap-2">
+        <View className="h-24 w-24 items-center justify-center rounded-full border-4 border-gold-500 bg-sand-50/15">
+          <Text className="text-5xl" accessibilityElementsHidden importantForAccessibility="no">
             {avatarGlyph(active?.avatar ?? '')}
           </Text>
-          <View>
-            <AppText variant="heading">{active?.nickname}</AppText>
-            <AppText variant="muted">{active ? t(`groups.${active.mode}`) : ''}</AppText>
-          </View>
         </View>
-      </Card>
-      <Button testID="open-profiles" tone="secondary" label={t('settings.profiles')} onPress={() => open('/profiles')} />
-      <Button testID="open-settings" tone="secondary" label={t('settings.title')} onPress={() => open('/settings')} />
+        <AppText variant="heroTitle">{active?.nickname}</AppText>
+        <View className="rounded-full bg-gold-500 px-3 py-1">
+          <Text maxFontSizeMultiplier={1.5} className="font-semibold text-sm text-indigo-950">
+            {active ? t(`groups.${active.mode}`) : ''}
+          </Text>
+        </View>
+      </View>
+    </Hero>
+  );
+
+  return (
+    <Screen hero={hero}>
+      <SectionTitle>{t('profile.settingsSection')}</SectionTitle>
+      <ListGroup>
+        <ListRow
+          testID="open-profiles"
+          icon={Users}
+          tone="green"
+          title={t('profile.switchLearner')}
+          subtitle={t('profile.switchLearnerSub')}
+          onPress={() => open('/profiles')}
+        />
+        <View className="mx-4 h-px bg-sand-200 dark:bg-indigo-700" />
+        <ListRow
+          testID="open-settings"
+          icon={Settings}
+          title={t('profile.settings')}
+          subtitle={t('profile.settingsSub')}
+          onPress={() => open('/settings')}
+        />
+      </ListGroup>
     </Screen>
   );
 }

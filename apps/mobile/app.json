@@ -15,7 +15,7 @@
       "package": "ng.learnkanuri.app",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#F4EBDD",
+        "backgroundColor": "#28326E",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -48,9 +48,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F4EBDD",
+          "backgroundColor": "#161C40",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 180,
+          "dark": {
+            "backgroundColor": "#161C40",
+            "image": "./assets/images/splash-icon.png"
+          }
         }
       ],
       [
@@ -71,6 +75,7 @@
       "eas": {
         "projectId": "4441aae8-6d8c-4958-9985-c24c5837aa75"
       }
-    }
+    },
+    "backgroundColor": "#0F1430"
   }
 }

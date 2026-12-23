@@ -5,18 +5,22 @@ import { NotoNaskhArabic_400Regular } from '@expo-google-fonts/noto-naskh-arabic
 import { NotoSans_400Regular } from '@expo-google-fonts/noto-sans/400Regular';
 import { NotoSans_600SemiBold } from '@expo-google-fonts/noto-sans/600SemiBold';
 import { NotoSans_700Bold } from '@expo-google-fonts/noto-sans/700Bold';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { useFonts } from 'expo-font';
+import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { SQLiteProvider, type SQLiteDatabase } from 'expo-sqlite';
-import { useFonts } from 'expo-font';
-import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { ensureBundledContent } from '../content/loader';
 import { getSetting, migrate } from '../db/schema';
 import i18n, { initI18n, pickLanguage } from '../i18n';
-import { ProfileProvider } from '../profiles/ProfileContext';
-import { colors } from '../ui/theme';
+import { RootNavigator } from '../navigation/RootNavigator';
+import { ProfileProvider, useProfiles } from '../profiles/ProfileContext';
+import { AnimatedSplash } from '../ui/AnimatedSplash';
+import { palettes, usePalette } from '../ui/theme';
 
 void SplashScreen.preventAutoHideAsync();
 initI18n(null);
@@ -28,37 +32,46 @@ async function initDatabase(db: SQLiteDatabase) {
   await i18n.changeLanguage(pickLanguage(saved, null));
 }
 
+/** Navigation theme follows the phone's light/dark setting and our palette. */
+function useNavTheme() {
+  const p = usePalette();
+  const base = p.scheme === 'dark' ? DarkTheme : DefaultTheme;
+  return {
+    ...base,
+    colors: { ...base.colors, background: p.bg, card: p.tabBar, text: p.text, border: p.border, primary: p.primary },
+  };
+}
+
+function AppShell() {
+  const { t } = useTranslation();
+  const { ready } = useProfiles();
+  const [splashDone, setSplashDone] = useState(false);
+  const onDone = useCallback(() => setSplashDone(true), []);
+  return (
+    <View style={{ flex: 1, backgroundColor: palettes.dark.bg }}>
+      <RootNavigator />
+      {splashDone ? null : <AnimatedSplash ready={ready} tagline={t('splash.tagline')} onDone={onDone} />}
+    </View>
+  );
+}
+
 export default function RootLayout() {
-  const scheme = useColorScheme();
+  const navTheme = useNavTheme();
   const [fontsLoaded] = useFonts({ NotoSans_400Regular, NotoSans_600SemiBold, NotoSans_700Bold, NotoNaskhArabic_400Regular });
 
   useEffect(() => {
+    // Hand over from Android's launch screen to the animated one (same background).
     if (fontsLoaded) void SplashScreen.hideAsync();
   }, [fontsLoaded]);
 
   if (!fontsLoaded) return null;
 
   return (
-    <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={navTheme}>
+      <StatusBar style="light" />
       <SQLiteProvider databaseName="learn-kanuri.db" onInit={initDatabase}>
         <ProfileProvider>
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              headerStyle: { backgroundColor: colors.sand50 },
-              headerTintColor: colors.indigo700,
-              headerShadowVisible: false,
-            }}
-          >
-            <Stack.Screen name="index" />
-            <Stack.Screen name="onboarding" />
-            <Stack.Screen name="(kids)" />
-            <Stack.Screen name="(main)" />
-            <Stack.Screen name="profiles" options={{ headerShown: true, title: '' }} />
-            <Stack.Screen name="settings" options={{ headerShown: true, title: '' }} />
-            <Stack.Screen name="script-test" options={{ headerShown: true, title: '' }} />
-            <Stack.Screen name="parent-gate" options={{ presentation: 'modal' }} />
-          </Stack>
+          <AppShell />
         </ProfileProvider>
       </SQLiteProvider>
     </ThemeProvider>

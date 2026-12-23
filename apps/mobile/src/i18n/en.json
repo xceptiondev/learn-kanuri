@@ -1,15 +1,22 @@
 {
+  "splash": {
+    "tagline": "Learn the language of Borno and Lake Chad"
+  },
   "common": {
     "continue": "Continue",
     "back": "Back",
     "cancel": "Cancel",
     "done": "Done",
     "comingSoon": "Coming soon",
+    "soon": "Soon",
     "placeholderNotice": "Sample content: real Kanuri words are being checked by language reviewers and will appear here soon."
   },
   "onboarding": {
     "welcomeTitle": "Learn Kanuri",
-    "welcomeBody": "Learn the Kanuri language with lessons, a dictionary, phrases and stories. Everything works offline.",
+    "welcomeBody": "Lessons, a dictionary, everyday phrases and stories, made for our community. Everything works offline.",
+    "welcomeFeature1": "Short lessons you can finish in 5 minutes",
+    "welcomeFeature2": "Works without internet",
+    "welcomeFeature3": "Safe for children: no accounts, nothing leaves the phone",
     "start": "Get started",
     "ageTitle": "How old is the learner?",
     "ageBody": "Type the learner's age. We use it only to choose the right experience, and we keep only the age group on this phone.",
@@ -26,7 +33,8 @@
     "modeNewcomerHint": "For visitors, health and NGO workers, and new learners",
     "modeReader": "Read and write Kanuri",
     "modeReaderHint": "For Kanuri speakers learning to read and write",
-    "defaultNickname": "Learner"
+    "defaultNickname": "Learner",
+    "step": "Step {{n}} of {{total}}"
   },
   "gate": {
     "title": "For grown-ups",
@@ -46,17 +54,70 @@
   },
   "home": {
     "greeting": "Welcome, {{name}}",
+    "greetingSub": "Ready for today's Kanuri?",
     "wordOfDay": "Word of the day",
-    "contentMissing": "Content couldn't be loaded. Please reinstall the app or check for an update."
+    "listen": "Listen",
+    "audioSoon": "Audio coming soon",
+    "contentMissing": "Content couldn't be loaded. Please reinstall the app or check for an update.",
+    "streak": "Day streak",
+    "xp": "Points",
+    "words": "Words",
+    "startTitle": "Start your first lesson",
+    "startBody": "Lessons arrive in the next update. Meanwhile, explore the word of the day.",
+    "explore": "Explore",
+    "dictionarySub": "Search words",
+    "phrasesSub": "Everyday talk",
+    "storiesSub": "Read along",
+    "proverbsSub": "Wisdom",
+    "stories": "Stories",
+    "proverbs": "Proverbs"
+  },
+  "learn": {
+    "title": "Learn",
+    "subtitle": "Step-by-step lessons",
+    "emptyTitle": "Lessons are on the way",
+    "emptyBody": "Short, playful lessons built with Kanuri language reviewers.",
+    "point1": "Listen, match pictures and build sentences",
+    "point2": "Earn points and keep a daily streak",
+    "point3": "Smart review of words you find hard"
+  },
+  "dictionary": {
+    "title": "Dictionary",
+    "subtitle": "Kanuri · English · Hausa",
+    "emptyTitle": "A searchable dictionary is coming",
+    "emptyBody": "Find any word in Kanuri, English or Hausa, even offline.",
+    "point1": "Search that ignores accents and special letters",
+    "point2": "Example sentences and Ajami spelling",
+    "point3": "Save favourite words"
+  },
+  "phrases": {
+    "title": "Phrases",
+    "subtitle": "Say it right, every day",
+    "emptyTitle": "Phrasebook coming soon",
+    "emptyBody": "Ready-to-use phrases for daily life, with audio from native speakers.",
+    "point1": "Greetings, family, market, clinic and travel",
+    "point2": "Normal and slow audio",
+    "point3": "Works offline"
   },
   "kids": {
     "title": "Hello, {{name}}!",
+    "subtitle": "Let's learn Kanuri together",
     "words": "Words",
     "stories": "Stories",
     "grownUps": "Grown-ups"
   },
+  "profile": {
+    "title": "Profile",
+    "learning": "Learning",
+    "settingsSection": "App",
+    "switchLearner": "Learners on this phone",
+    "switchLearnerSub": "Switch or add a learner",
+    "settings": "Settings",
+    "settingsSub": "Language, privacy and more"
+  },
   "profiles": {
     "title": "Who is learning?",
+    "subtitle": "Each learner keeps their own progress on this phone",
     "add": "Add a learner",
     "switchTo": "Switch to {{name}}",
     "current": "Learning now",
@@ -67,10 +128,14 @@
   "settings": {
     "title": "Settings",
     "language": "App language",
+    "languageSub": "Words in the app's menus and buttons",
     "profiles": "Learners on this phone",
     "about": "About",
     "scriptTest": "Script display test",
-    "privacy": "Privacy: learners under 18 never have accounts. Their progress stays on this phone and is never sent anywhere."
+    "scriptTestSub": "Check Kanuri and Ajami letters show correctly",
+    "privacyTitle": "Privacy",
+    "privacy": "Learners under 18 never have accounts. Their progress stays on this phone and is never sent anywhere.",
+    "version": "Version {{version}}"
   },
   "groups": {
     "kids": "Kids",

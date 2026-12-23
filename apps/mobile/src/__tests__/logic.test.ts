@@ -1,5 +1,5 @@
 import { ageToBand, bandFromAgeInput, isMinor } from '../profiles/age';
-import { homeRouteFor, needsParentGate, safeGateDestination } from '../profiles/guards';
+import { homeRouteFor, needsParentGate, routeGuards, safeGateDestination } from '../profiles/guards';
 import { checkAnswer, COOLDOWN_MS, createChallenge, initialGateState, MAX_ATTEMPTS } from '../profiles/parentGate';
 import { isGateUnlocked, lockGate, onboardingDraft, UNLOCK_MS, unlockGate } from '../profiles/session';
 import type { LearnerProfile } from '../profiles/types';
@@ -120,17 +120,37 @@ describe('shared-phone guards (SPEC §12)', () => {
   });
 
   test('kids land in the kids area, everyone else in the main tabs', () => {
-    expect(homeRouteFor(profile('kids', 'kids'))).toBe('/(kids)');
-    expect(homeRouteFor(profile('teen', 'teen'))).toBe('/(main)');
+    expect(homeRouteFor(profile('kids', 'kids'))).toBe('/kids');
+    expect(homeRouteFor(profile('teen', 'teen'))).toBe('/');
   });
 
   test('gate redirect only goes to allow-listed internal routes', () => {
     expect(safeGateDestination('/settings')).toBe('/settings');
-    expect(safeGateDestination('/onboarding/age')).toBe('/onboarding/age');
+    expect(safeGateDestination('/profiles')).toBe('/profiles');
+    // Adding a learner now starts from the Learners screen, never straight from the gate.
+    expect(safeGateDestination('/onboarding/age')).toBeNull();
     expect(safeGateDestination('https://evil.example')).toBeNull();
     expect(safeGateDestination('/onboarding/mode')).toBeNull();
     expect(safeGateDestination(['/settings'])).toBeNull();
     expect(safeGateDestination(undefined)).toBeNull();
+  });
+
+  test('only one area is reachable at a time, so Back cannot return to setup', () => {
+    expect(routeGuards({ needsOnboarding: true, active: null })).toEqual({ onboarding: true, kids: false, main: false, shared: false });
+    expect(routeGuards({ needsOnboarding: false, active: profile('adult', 'reader') })).toEqual({
+      onboarding: false,
+      kids: false,
+      main: true,
+      shared: true,
+    });
+    expect(routeGuards({ needsOnboarding: false, active: profile('kids', 'kids') })).toEqual({
+      onboarding: false,
+      kids: true,
+      main: false,
+      shared: true,
+    });
+    // A grown-up adding a learner keeps their home underneath.
+    expect(routeGuards({ needsOnboarding: true, active: profile('adult', 'newcomer') }).main).toBe(true);
   });
 
   test('onboarding draft is in memory and clearable', () => {

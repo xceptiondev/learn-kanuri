@@ -1,3 +1,5 @@
+import { router } from 'expo-router';
+
 import { isMinor } from './age';
 import type { LearnerProfile } from './types';
 
@@ -14,16 +16,47 @@ export function needsParentGate(active: LearnerProfile | null, _action: GuardedA
   return isMinor(active.ageBand);
 }
 
-/** Which tab group a profile lands in. */
-export function homeRouteFor(profile: LearnerProfile): '/(kids)' | '/(main)' {
-  return profile.mode === 'kids' ? '/(kids)' : '/(main)';
+/** Which area a profile lands in: the Kids area or the main tabs (home tab is "/"). */
+export function homeRouteFor(profile: LearnerProfile): '/kids' | '/' {
+  return profile.mode === 'kids' ? '/kids' : '/';
+}
+
+/**
+ * Which parts of the app are reachable (Expo Router protected routes).
+ * When a guard turns false its screens are removed from history, so finishing
+ * onboarding leaves nothing behind the home screen and Back exits the app.
+ */
+export interface RouteGuards {
+  onboarding: boolean;
+  kids: boolean;
+  main: boolean;
+  shared: boolean;
+}
+
+export function routeGuards(state: { needsOnboarding: boolean; active: LearnerProfile | null }): RouteGuards {
+  const hasLearner = state.active !== null;
+  const isKids = state.active?.mode === 'kids';
+  return {
+    // First run, or a grown-up adding another learner (the home screen stays
+    // underneath so Back returns to it).
+    onboarding: state.needsOnboarding,
+    kids: hasLearner && isKids,
+    main: hasLearner && !isKids,
+    shared: hasLearner,
+  };
+}
+
+/** After creating or switching a learner: clear the stack and land on their home. */
+export function goHome(profile: LearnerProfile): void {
+  if (router.canDismiss()) router.dismissAll();
+  router.replace(homeRouteFor(profile));
 }
 
 /**
  * Deep-link / redirect allow-list (SPEC §6.7). The parent gate's `next`
  * parameter can only send the user to one of these internal routes.
  */
-export const GATE_DESTINATIONS = ['/profiles', '/settings', '/onboarding/age'] as const;
+export const GATE_DESTINATIONS = ['/profiles', '/settings'] as const;
 export type GateDestination = (typeof GATE_DESTINATIONS)[number];
 
 export function safeGateDestination(next: unknown): GateDestination | null {
