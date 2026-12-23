@@ -1,18 +1,10 @@
-import { Redirect, Stack } from 'expo-router';
-import { useState } from 'react';
-
-import { needsParentGate } from '../../profiles/guards';
-import { useProfiles } from '../../profiles/ProfileContext';
-import { isGateUnlocked } from '../../profiles/session';
+import { Stack } from 'expo-router';
 
 /**
- * First run: open to anyone. Adding another learner later: a child profile
- * must pass the parent gate first. Checked once on entry so the gate's
- * 2-minute window can't expire halfway through the flow.
+ * Onboarding. Reachable only on first run or while a grown-up adds a learner
+ * (RootNavigator guards); adding a learner starts from the Learners screen,
+ * which a child profile can only open through the parent gate.
  */
 export default function OnboardingLayout() {
-  const { profiles, active } = useProfiles();
-  const [blocked] = useState(() => profiles.length > 0 && needsParentGate(active, 'add_profile') && !isGateUnlocked());
-  if (blocked) return <Redirect href={{ pathname: '/parent-gate', params: { next: '/onboarding/age' } }} />;
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }} />;
 }

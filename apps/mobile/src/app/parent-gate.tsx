@@ -7,7 +7,10 @@ import { safeGateDestination } from '../profiles/guards';
 import { checkAnswer, createChallenge, type GateState, initialGateState } from '../profiles/parentGate';
 import { unlockGate } from '../profiles/session';
 import { secureRandomInt } from '../security/random';
-import { AppText, Button, Screen } from '../ui/components';
+import { Lock } from 'lucide-react-native';
+
+import { AppText, Button, Card, PageHero, Screen } from '../ui/components';
+import { usePalette } from '../ui/theme';
 
 /**
  * Parent gate. `next` comes from route params, which a deep link could set,
@@ -22,6 +25,7 @@ export default function ParentGate() {
   const [gate, setGate] = useState<GateState>(initialGateState);
   const [message, setMessage] = useState<string | null>(null);
   const [now, setNow] = useState(0); // updated on submit and by the cooldown timer
+  const p = usePalette();
 
   const locked = gate.lockedUntil !== null && now < gate.lockedUntil;
   useEffect(() => {
@@ -47,33 +51,33 @@ export default function ParentGate() {
   };
 
   return (
-    <Screen>
-      <AppText variant="title">{t('gate.title')}</AppText>
-      <AppText variant="muted">{t('gate.body')}</AppText>
-      <AppText variant="heading" testID="gate-question">
-        {t('gate.question', { a: challenge.words[0], b: challenge.words[1] })}
-      </AppText>
-      <TextInput
-        testID="gate-answer"
-        accessibilityLabel={t('gate.answerLabel')}
-        placeholder={t('gate.answerLabel')}
-        value={answer}
-        onChangeText={(v) => setAnswer(v.replace(/[^0-9]/g, '').slice(0, 4))}
-        keyboardType="number-pad"
-        maxLength={4}
-        editable={!locked}
-        autoComplete="off"
-        importantForAutofill="no"
-        onSubmitEditing={submit}
-        className="min-h-[56px] rounded-2xl border-2 border-sand-200 bg-white px-4 text-2xl text-ink"
-      />
-      {message ? (
-        <AppText accessibilityLiveRegion="assertive" className="text-clay-600">
-          {locked ? t('gate.locked', { seconds: Math.max(1, Math.ceil(((gate.lockedUntil ?? now) - now) / 1000)) }) : message}
+    <Screen hero={<PageHero title={t('gate.title')} subtitle={t('gate.body')} onBack={() => router.back()} backLabel={t('common.cancel')} />}>
+      <Card>
+        <AppText variant="heading" testID="gate-question" className="text-center text-2xl">
+          {t('gate.question', { a: challenge.words[0], b: challenge.words[1] })}
         </AppText>
-      ) : null}
-      <Button testID="gate-check" label={t('gate.check')} onPress={submit} disabled={locked || answer.length === 0} />
-      <Button tone="secondary" label={t('common.cancel')} onPress={() => router.back()} />
+        <TextInput
+          testID="gate-answer"
+          accessibilityLabel={t('gate.answerLabel')}
+          placeholder={t('gate.answerLabel')}
+          placeholderTextColor={p.placeholder}
+          value={answer}
+          onChangeText={(v) => setAnswer(v.replace(/[^0-9]/g, '').slice(0, 4))}
+          keyboardType="number-pad"
+          maxLength={4}
+          editable={!locked}
+          autoComplete="off"
+          importantForAutofill="no"
+          onSubmitEditing={submit}
+          className="min-h-[64px] rounded-2xl border-2 border-sand-200 bg-sand-50 px-4 text-center font-bold text-3xl text-ink dark:border-indigo-700 dark:bg-indigo-900 dark:text-sand-50"
+        />
+        {message ? (
+          <AppText accessibilityLiveRegion="assertive" className="text-center text-clay-600 dark:text-gold-400">
+            {locked ? t('gate.locked', { seconds: Math.max(1, Math.ceil(((gate.lockedUntil ?? now) - now) / 1000)) }) : message}
+          </AppText>
+        ) : null}
+      </Card>
+      <Button testID="gate-check" icon={Lock} label={t('gate.check')} onPress={submit} disabled={locked || answer.length === 0} />
     </Screen>
   );
 }

@@ -1,4 +1,6 @@
-import { AppText, Card, Screen } from '../ui/components';
+import { router } from 'expo-router';
+
+import { AppText, Card, PageHero, Screen } from '../ui/components';
 
 /**
  * Font and text-direction check for real devices (Phase 1 acceptance item 6).
@@ -6,9 +8,7 @@ import { AppText, Card, Screen } from '../ui/components';
  */
 export default function ScriptTest() {
   return (
-    <Screen>
-      <AppText variant="title">Script display test</AppText>
-      <AppText variant="muted">Character samples to check fonts on this phone. These are not Kanuri words.</AppText>
+    <Screen hero={<PageHero title="Script display test" subtitle="Character samples, not Kanuri words" onBack={() => router.back()} />}>
       <Card>
         <AppText variant="heading">Latin letters and tone marks</AppText>
         <AppText variant="kanuri">ǝ Ǝ ŋ Ŋ ɍ Ɍ</AppText>
