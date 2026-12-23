@@ -21,6 +21,6 @@ Status: ✅ in place · 🔧 added in this change · 📌 to do in a later phase
 | XI | Logs as event streams | Lint blocks `console.log` (only `warn`/`error`); no personal data in logs. Later: crash and performance events to one service, with no personal data, consent where needed, and nothing collected from child profiles beyond what the DPIA allows. | ✅ / 📌 before launch |
 | XII | Admin tasks as one-off processes | Content pack build (`content/tools/build-pack.mjs`), DB migrations (`supabase/migrations`) and RLS tests are scripts in the repo. Rule: no schema or data changes by hand in the Supabase dashboard — always a migration through CI. | ✅ / 📌 Phase 3 |
 
-## Decision needed (not done)
+## Decision: one app ID
 
-**Separate app IDs for test and store builds.** With an `app.config.ts` reading `APP_VARIANT`, preview builds could install as `ng.learnkanuri.app.preview` beside the Play version, with their own name and icon badge. Changing it means the current test app and a new one would sit side by side once, so it waits for the owner's go-ahead and for the final package name.
+Owner's decision (23 Dec 2026): keep a single app. Test APKs and store builds use the same package name, so a new test APK installs over the old one. No `APP_VARIANT` / `.preview` build.
