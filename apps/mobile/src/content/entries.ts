@@ -115,3 +115,8 @@ export async function savedCount(db: Db, profileId: string): Promise<number> {
   );
   return row?.n ?? 0;
 }
+
+/** Every entry, for building the course (content stays small enough to hold in memory). */
+export async function allEntries(db: Db): Promise<Entry[]> {
+  return db.getAllAsync<Entry>(`SELECT ${COLUMNS} FROM entries ORDER BY id`);
+}

@@ -6,16 +6,20 @@ import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
 import { savedCount } from '../../content/entries';
+import { useLearning } from '../../learning/useLearning';
 import { needsParentGate } from '../../profiles/guards';
 import { useProfiles } from '../../profiles/ProfileContext';
 import { avatarGlyph } from '../../ui/avatar';
 import { AppText, Hero, ListGroup, ListRow, Screen, SectionTitle } from '../../ui/components';
+import { Badges } from '../../ui/learning/Badges';
+import { LevelCard } from '../../ui/learning/LessonMap';
 
 export default function ProfileTab() {
   const { t } = useTranslation();
   const { active } = useProfiles();
   const db = useSQLiteContext();
   const [saved, setSaved] = useState(0);
+  const { stats } = useLearning(active);
 
   useFocusEffect(
     useCallback(() => {
@@ -51,6 +55,10 @@ export default function ProfileTab() {
 
   return (
     <Screen hero={hero}>
+      {stats && active?.mode !== 'kids' ? <LevelCard stats={stats} /> : null}
+      <SectionTitle>{t('profile.badges')}</SectionTitle>
+      <Badges earned={stats?.badges ?? []} />
+
       <SectionTitle>{t('profile.learning')}</SectionTitle>
       <ListGroup>
         <ListRow

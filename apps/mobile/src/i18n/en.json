@@ -68,16 +68,45 @@
     "storiesSub": "Read along",
     "proverbsSub": "Wisdom",
     "stories": "Stories",
-    "proverbs": "Proverbs"
+    "proverbs": "Proverbs",
+    "continueTitle": "Continue learning",
+    "startLesson": "Start lesson",
+    "allDoneTitle": "All lessons done",
+    "allDoneBody": "New lessons appear as more words are approved. Keep up your review!"
   },
   "learn": {
     "title": "Learn",
-    "subtitle": "Step-by-step lessons",
-    "emptyTitle": "Lessons are on the way",
-    "emptyBody": "Short, playful lessons built with Kanuri language reviewers.",
-    "point1": "Listen, match pictures and build sentences",
-    "point2": "Earn points and keep a daily streak",
-    "point3": "Smart review of words you find hard"
+    "subtitle": "Lessons, practice and review",
+    "emptyTitle": "Lessons are on their way",
+    "emptyBody": "Lessons are built from approved words. They appear here as soon as language reviewers approve the first ones.",
+    "sampleLabel": "Sample {{id}}",
+    "sampleNotice": "Sample lesson: the real Kanuri is being checked by language reviewers. You can already try how lessons work.",
+    "lessonN": "Lesson {{n}}",
+    "lessonTitle": "{{unit}} · Lesson {{n}}",
+    "lessonSub_one": "{{count}} item",
+    "lessonSub_other": "{{count}} items",
+    "meetWords": "New words {{n}} of {{total}}",
+    "nextWord": "Next",
+    "startPractice": "Start practice",
+    "starsLabel_one": "{{count}} star",
+    "starsLabel_other": "{{count}} stars",
+    "notStarted": "not started",
+    "locked": "locked",
+    "lockedTitle": "Not open yet",
+    "lockedBody": "Finish the lesson before this one to open it.",
+    "notFoundTitle": "Lesson not found",
+    "notFoundBody": "The lessons changed with new content. Pick a lesson from the Learn tab.",
+    "passedTitle": "Well done!",
+    "tryAgainTitle": "Nearly there",
+    "tryAgainBody": "Get 3 out of 5 right to pass and open the next lesson.",
+    "score": "{{score}} of {{total}} right",
+    "xpEarned": "+{{xp}} XP",
+    "tryAgain": "Practise again",
+    "level": "Level {{level}}",
+    "streakDays_one": "{{count}} day",
+    "streakDays_other": "{{count}} days",
+    "xpToNext": "{{xp}} XP · next level at {{next}}",
+    "xpTotal": "{{xp}} XP"
   },
   "dictionary": {
     "title": "Dictionary",
@@ -108,7 +137,10 @@
     "stories": "Stories",
     "grownUps": "Grown-ups",
     "wordsTitle": "Words",
-    "wordsSub": "Tap a card to see and hear it"
+    "wordsSub": "Tap a card to see and hear it",
+    "play": "Play",
+    "learnTitle": "Play and learn",
+    "learnSub": "Little lessons with big buttons"
   },
   "profile": {
     "title": "Profile",
@@ -120,7 +152,8 @@
     "settingsSub": "Language, privacy and more",
     "saved": "Saved words",
     "savedCount_one": "{{count}} word",
-    "savedCount_other": "{{count}} words"
+    "savedCount_other": "{{count}} words",
+    "badges": "Badges"
   },
   "profiles": {
     "title": "Who is learning?",
@@ -192,5 +225,48 @@
     "faith": "Faith & customs",
     "verbs": "Everyday actions",
     "questions": "Questions"
+  },
+  "quiz": {
+    "whatMeans": "What does this mean?",
+    "listenChoose": "Listen, then choose the meaning",
+    "theWord": "the word",
+    "howSay": "How do you say this in Kanuri?",
+    "typeIt": "Type it in Kanuri",
+    "typeHere": "Type here",
+    "specialLettersOptional": "Special letters like ǝ are optional.",
+    "putInOrder": "Put the words in order",
+    "removeWord": "Remove {{word}}",
+    "fillGap": "Fill the gap",
+    "progress": "Question {{n}} of {{total}}",
+    "check": "Check",
+    "correct": "Correct!",
+    "notQuite": "Not quite",
+    "answerWas": "Answer: {{answer}}"
+  },
+  "review": {
+    "title": "Review",
+    "subtitle": "Words due today",
+    "dueCount_one": "{{count}} word to review",
+    "dueCount_other": "{{count}} words to review",
+    "cardLabel_one": "Review: {{count}} word due",
+    "cardLabel_other": "Review: {{count}} words due",
+    "noneTitle": "All caught up",
+    "noneBody": "Nothing to review today. Words come back here just before you'd forget them.",
+    "doneTitle": "Review done"
+  },
+  "badges": {
+    "earned": "earned",
+    "firstLesson": "First lesson",
+    "firstLessonHow": "Pass a lesson",
+    "streak3": "3-day streak",
+    "streak3How": "Learn 3 days in a row",
+    "streak7": "7-day streak",
+    "streak7How": "Learn 7 days in a row",
+    "words25": "25 words",
+    "words25How": "Learn 25 words",
+    "words100": "100 words",
+    "words100How": "Learn 100 words",
+    "xp500": "500 XP",
+    "xp500How": "Earn 500 XP"
   }
 }

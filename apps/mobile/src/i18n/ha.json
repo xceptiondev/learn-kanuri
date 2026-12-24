@@ -68,16 +68,45 @@
     "storiesSub": "",
     "proverbsSub": "",
     "stories": "",
-    "proverbs": ""
+    "proverbs": "",
+    "continueTitle": "",
+    "startLesson": "",
+    "allDoneTitle": "",
+    "allDoneBody": ""
   },
   "learn": {
     "title": "",
     "subtitle": "",
     "emptyTitle": "",
     "emptyBody": "",
-    "point1": "",
-    "point2": "",
-    "point3": ""
+    "sampleLabel": "",
+    "sampleNotice": "",
+    "lessonN": "",
+    "lessonTitle": "",
+    "lessonSub_one": "",
+    "lessonSub_other": "",
+    "meetWords": "",
+    "nextWord": "",
+    "startPractice": "",
+    "starsLabel_one": "",
+    "starsLabel_other": "",
+    "notStarted": "",
+    "locked": "",
+    "lockedTitle": "",
+    "lockedBody": "",
+    "notFoundTitle": "",
+    "notFoundBody": "",
+    "passedTitle": "",
+    "tryAgainTitle": "",
+    "tryAgainBody": "",
+    "score": "",
+    "xpEarned": "",
+    "tryAgain": "",
+    "level": "",
+    "streakDays_one": "",
+    "streakDays_other": "",
+    "xpToNext": "",
+    "xpTotal": ""
   },
   "dictionary": {
     "title": "",
@@ -108,7 +137,10 @@
     "stories": "",
     "grownUps": "",
     "wordsTitle": "",
-    "wordsSub": ""
+    "wordsSub": "",
+    "play": "",
+    "learnTitle": "",
+    "learnSub": ""
   },
   "profile": {
     "title": "",
@@ -120,7 +152,8 @@
     "settingsSub": "",
     "saved": "",
     "savedCount_one": "",
-    "savedCount_other": ""
+    "savedCount_other": "",
+    "badges": ""
   },
   "profiles": {
     "title": "",
@@ -192,5 +225,48 @@
     "faith": "",
     "verbs": "",
     "questions": ""
+  },
+  "quiz": {
+    "whatMeans": "",
+    "listenChoose": "",
+    "theWord": "",
+    "howSay": "",
+    "typeIt": "",
+    "typeHere": "",
+    "specialLettersOptional": "",
+    "putInOrder": "",
+    "removeWord": "",
+    "fillGap": "",
+    "progress": "",
+    "check": "",
+    "correct": "",
+    "notQuite": "",
+    "answerWas": ""
+  },
+  "review": {
+    "title": "",
+    "subtitle": "",
+    "dueCount_one": "",
+    "dueCount_other": "",
+    "cardLabel_one": "",
+    "cardLabel_other": "",
+    "noneTitle": "",
+    "noneBody": "",
+    "doneTitle": ""
+  },
+  "badges": {
+    "earned": "",
+    "firstLesson": "",
+    "firstLessonHow": "",
+    "streak3": "",
+    "streak3How": "",
+    "streak7": "",
+    "streak7How": "",
+    "words25": "",
+    "words25How": "",
+    "words100": "",
+    "words100How": "",
+    "xp500": "",
+    "xp500How": ""
   }
 }
