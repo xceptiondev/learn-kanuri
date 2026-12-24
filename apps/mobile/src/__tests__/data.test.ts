@@ -25,8 +25,9 @@ import { getSetting, migrate, SCHEMA_VERSION } from '../db/schema';
 import { createProfile, deleteProfile, getActiveProfileId, listProfiles, MAX_PROFILES, setActiveProfileId } from '../profiles/repo';
 
 const ROOT = join(__dirname, '..', '..');
-const packText = readFileSync(join(ROOT, 'assets/content/pack-v1.pack'), 'utf8');
 const manifestSource = readFileSync(join(ROOT, 'src/content/manifest.ts'), 'utf8');
+const V = Number(/version: (\d+)/.exec(manifestSource)?.[1]);
+const packText = readFileSync(join(ROOT, `assets/content/pack-v${V}.pack`), 'utf8');
 const sha = (t: string) => createHash('sha256').update(t, 'utf8').digest('hex');
 const hasher = async (t: string) => sha(t);
 
@@ -48,14 +49,14 @@ describe('bundled content pack', () => {
   });
 
   test('verifies and parses', async () => {
-    const r = await verifyPack(packText, { version: 1, sha256: sha(packText) }, hasher);
+    const r = await verifyPack(packText, { version: V, sha256: sha(packText) }, hasher);
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.placeholderCount).toBe(r.pack.entries.length);
   });
 
   test('a single changed character is rejected', async () => {
     const tampered = packText.replace('hello', 'hellO');
-    const r = await verifyPack(tampered, { version: 1, sha256: sha(packText) }, hasher);
+    const r = await verifyPack(tampered, { version: V, sha256: sha(packText) }, hasher);
     expect(r).toEqual({ ok: false, reason: 'checksum_mismatch' });
   });
 
@@ -63,8 +64,8 @@ describe('bundled content pack', () => {
     const bad = JSON.stringify({ format: 'learn-kanuri-pack', version: 1, entries: [{ id: 1 }] });
     expect(await verifyPack(bad, { version: 1, sha256: sha(bad) }, hasher)).toEqual({ ok: false, reason: 'invalid_schema' });
     expect(await verifyPack('{not json', { version: 1, sha256: sha('{not json') }, hasher)).toEqual({ ok: false, reason: 'invalid_json' });
-    expect(await verifyPack(packText, { version: 2, sha256: sha(packText) }, hasher)).toEqual({ ok: false, reason: 'version_mismatch' });
-    expect(await verifyPack(packText, { version: 1, sha256: 'not-a-hash' }, hasher)).toEqual({ ok: false, reason: 'checksum_mismatch' });
+    expect(await verifyPack(packText, { version: V + 1, sha256: sha(packText) }, hasher)).toEqual({ ok: false, reason: 'version_mismatch' });
+    expect(await verifyPack(packText, { version: V, sha256: 'not-a-hash' }, hasher)).toEqual({ ok: false, reason: 'checksum_mismatch' });
   });
 });
 
@@ -77,13 +78,13 @@ describe('on-device database', () => {
 
   test('verified pack imports; tampered pack leaves existing content untouched', async () => {
     const db = await freshDb();
-    const ok = await loadPackText(db as never, packText, { version: 1, sha256: sha(packText) });
-    expect(ok).toMatchObject({ status: 'imported', version: 1 });
+    const ok = await loadPackText(db as never, packText, { version: V, sha256: sha(packText) });
+    expect(ok).toMatchObject({ status: 'imported', version: V });
     const n = (await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) n FROM entries'))?.n;
     expect(n).toBe(JSON.parse(packText).entries.length);
-    expect(await getSetting(db as never, 'pack_version')).toBe('1');
+    expect(await getSetting(db as never, 'pack_version')).toBe(String(V));
 
-    const bad = await loadPackText(db as never, packText.replace('mother', 'MOTHER'), { version: 1, sha256: sha(packText) });
+    const bad = await loadPackText(db as never, packText.replace('mother', 'MOTHER'), { version: V, sha256: sha(packText) });
     expect(bad).toEqual({ status: 'rejected', reason: 'checksum_mismatch' });
     expect((await db.getFirstAsync<{ n: number }>("SELECT COUNT(*) n FROM entries WHERE english = 'mother'"))?.n).toBe(1);
   });

@@ -9,6 +9,7 @@ export interface EntryRow {
   english: string;
   hausa: string | null;
   category: string | null;
+  audio: string | null;
 }
 
 /** Same word for everyone on a given local day; changes at midnight. */

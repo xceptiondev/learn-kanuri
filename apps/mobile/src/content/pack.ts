@@ -15,6 +15,15 @@ export const EntrySchema = z.object({
   category: z.string().max(64).optional(),
   orthography: z.string().max(32).default('standard'),
   dialect: z.string().max(64).optional(),
+  partOfSpeech: z.string().max(32).optional(),
+  exampleKanuri: z.string().max(500).optional(),
+  exampleEnglish: z.string().max(500).optional(),
+  note: z.string().max(500).optional(),
+  /** Bundled recording, named after the entry's ID (e.g. K0001.m4a). */
+  audio: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{1,64}\.(m4a|mp3|wav)$/)
+    .optional(),
   source: z.string().min(1).max(200),
   licence: z.string().min(1).max(64),
 });

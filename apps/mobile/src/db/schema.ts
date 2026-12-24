@@ -21,7 +21,7 @@ export async function inTransaction(db: SQLiteDatabase, task: (tx: Tx) => Promis
  * never send any of it anywhere (SPEC §3). Migrations are versioned with
  * PRAGMA user_version and only ever move forward.
  */
-const MIGRATIONS: string[] = [
+export const MIGRATIONS: readonly string[] = [
   // v1
   `
   CREATE TABLE IF NOT EXISTS learner_profiles (
@@ -51,6 +51,22 @@ const MIGRATIONS: string[] = [
     pack_version  INTEGER NOT NULL
   );
   CREATE INDEX IF NOT EXISTS entries_category ON entries (category);
+  `,
+  // v2 — Phase 2: richer entries, search text, per-learner favourites
+  `
+  ALTER TABLE entries ADD COLUMN part_of_speech TEXT;
+  ALTER TABLE entries ADD COLUMN example_kanuri TEXT;
+  ALTER TABLE entries ADD COLUMN example_english TEXT;
+  ALTER TABLE entries ADD COLUMN note TEXT;
+  ALTER TABLE entries ADD COLUMN audio TEXT;
+  ALTER TABLE entries ADD COLUMN search_text TEXT NOT NULL DEFAULT '';
+  CREATE INDEX IF NOT EXISTS entries_kind ON entries (kind, category);
+  CREATE TABLE IF NOT EXISTS favourites (
+    profile_id  TEXT NOT NULL REFERENCES learner_profiles (id) ON DELETE CASCADE,
+    entry_id    TEXT NOT NULL CHECK (length(entry_id) <= 64),
+    created_at  INTEGER NOT NULL,
+    PRIMARY KEY (profile_id, entry_id)
+  );
   `,
 ];
 

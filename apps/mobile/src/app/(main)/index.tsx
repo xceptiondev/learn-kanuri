@@ -1,12 +1,15 @@
 import { router } from 'expo-router';
-import { BookA, Flame, Library, MessageCircle, ScrollText, Sparkles, Star, Volume2 } from 'lucide-react-native';
+import { BookA, Flame, Library, MessageCircle, ScrollText, Sparkles, Star } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
+import { audioSourceFor } from '../../audio/useListen';
+import { kanuriOf } from '../../content/display';
 import { useWordOfDay } from '../../content/wordOfDay';
 import { useProfiles } from '../../profiles/ProfileContext';
 import { avatarGlyph } from '../../ui/avatar';
 import { AppText, Button, Card, Hero, Screen, SectionTitle, StatChip, Tile } from '../../ui/components';
+import { ListenButton } from '../../ui/ListenButton';
 import { usePalette } from '../../ui/theme';
 import { useExitOnBack } from '../../navigation/useExitOnBack';
 
@@ -43,26 +46,26 @@ export default function Home() {
 
   return (
     <Screen hero={hero}>
-      <Card>
+      <Card
+        label={entry ? `${t('home.wordOfDay')}: ${kanuriOf(entry) ?? t('entry.kanuriPending')}, ${entry.english}` : undefined}
+        onPress={entry ? () => router.push({ pathname: '/entry/[id]', params: { id: entry.id } }) : undefined}
+      >
         <View className="flex-row items-center justify-between">
           <View className="flex-row items-center gap-2">
             <Sparkles size={18} color={p.accent} />
             <AppText variant="small">{t('home.wordOfDay')}</AppText>
           </View>
-          <View
-            className="flex-row items-center gap-1 rounded-full bg-sand-100 px-3 py-1 dark:bg-indigo-700"
-            accessible
-            accessibilityLabel={t('home.audioSoon')}
-          >
-            <Volume2 size={14} color={p.textMuted} />
-            <Text maxFontSizeMultiplier={1.5} className="font-semibold text-xs text-ink-muted dark:text-sand-200">
-              {t('common.soon')}
-            </Text>
-          </View>
+          {entry ? <ListenButton size="small" source={audioSourceFor(entry.audio)} word={kanuriOf(entry) ?? entry.english} /> : null}
         </View>
         {entry ? (
           <>
-            <AppText variant="kanuri">{entry.kanuri}</AppText>
+            {kanuriOf(entry) ? (
+              <AppText variant="kanuri">{kanuriOf(entry)}</AppText>
+            ) : (
+              <AppText variant="muted" className="italic">
+                {t('entry.kanuriPending')}
+              </AppText>
+            )}
             <AppText variant="heading">{entry.english}</AppText>
             {entry.hausa ? <AppText variant="muted">{entry.hausa}</AppText> : null}
           </>
@@ -81,7 +84,7 @@ export default function Home() {
 
       <SectionTitle>{t('home.explore')}</SectionTitle>
       <View className="flex-row gap-3">
-        <Tile icon={BookA} title={t('tabs.dictionary')} subtitle={t('home.dictionarySub')} onPress={() => router.navigate('/dictionary')} />
+        <Tile testID="tile-dictionary" icon={BookA} title={t('tabs.dictionary')} subtitle={t('home.dictionarySub')} onPress={() => router.navigate('/dictionary')} />
         <Tile icon={MessageCircle} tone="green" title={t('tabs.phrases')} subtitle={t('home.phrasesSub')} onPress={() => router.navigate('/phrases')} />
       </View>
       <View className="flex-row gap-3">

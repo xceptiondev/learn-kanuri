@@ -42,6 +42,7 @@ export function RootNavigator() {
       <Stack.Protected guard={g.shared}>
         <Stack.Screen name="profiles" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="entry/[id]" />
         <Stack.Screen name="script-test" />
         <Stack.Screen name="parent-gate" options={{ presentation: 'modal' }} />
       </Stack.Protected>
