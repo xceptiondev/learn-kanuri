@@ -114,8 +114,8 @@ export default function Home() {
         <Tile icon={MessageCircle} tone="green" title={t('tabs.phrases')} subtitle={t('home.phrasesSub')} onPress={() => router.navigate('/phrases')} />
       </View>
       <View className="flex-row gap-3">
-        <Tile icon={Library} tone="gold" title={t('home.stories')} subtitle={t('home.storiesSub')} badge={t('common.soon')} onPress={() => router.navigate('/learn')} />
-        <Tile icon={ScrollText} tone="clay" title={t('home.proverbs')} subtitle={t('home.proverbsSub')} badge={t('common.soon')} onPress={() => router.navigate('/learn')} />
+        <Tile testID="tile-stories" icon={Library} tone="gold" title={t('home.stories')} subtitle={t('home.storiesSub')} onPress={() => router.push('/stories')} />
+        <Tile testID="tile-proverbs" icon={ScrollText} tone="clay" title={t('home.proverbs')} subtitle={t('home.proverbsSub')} onPress={() => router.push('/proverbs')} />
       </View>
 
       <AppText variant="small" className="text-center">

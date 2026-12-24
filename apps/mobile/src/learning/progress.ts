@@ -128,10 +128,20 @@ export async function getStats(db: Db, profileId: string, today: string): Promis
     profileId,
     PASS_STARS,
   );
+  const stories = await db.getFirstAsync<{ n: number }>(
+    'SELECT COUNT(*) AS n FROM story_reads WHERE profile_id = ? AND finished_at IS NOT NULL',
+    profileId,
+  );
   const dayList = days.filter((d) => d.xp > 0).map((d) => d.day);
   const streak = streakFrom(new Set(dayList), today);
   const lvl = levelFor(xp);
-  const facts = { lessonsDone: done?.n ?? 0, bestStreak: Math.max(bestStreak(dayList), streak), wordsLearned: counts?.learned ?? 0, xp };
+  const facts = {
+    lessonsDone: done?.n ?? 0,
+    bestStreak: Math.max(bestStreak(dayList), streak),
+    wordsLearned: counts?.learned ?? 0,
+    xp,
+    storiesFinished: stories?.n ?? 0,
+  };
   return {
     xp,
     todayXp: days.find((d) => d.day === today)?.xp ?? 0,

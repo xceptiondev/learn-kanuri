@@ -1,0 +1,254 @@
+{
+  "format": "learn-kanuri-pack",
+  "version": 3,
+  "entries": [
+    {
+      "id": "K0001",
+      "kind": "word",
+      "category": "greetings",
+      "kanuri": "[KANURI: hello]",
+      "english": "hello",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0002",
+      "kind": "phrase",
+      "category": "greetings",
+      "kanuri": "[KANURI: good morning]",
+      "english": "good morning",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0003",
+      "kind": "phrase",
+      "category": "greetings",
+      "kanuri": "[KANURI: good evening]",
+      "english": "good evening",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0004",
+      "kind": "phrase",
+      "category": "greetings",
+      "kanuri": "[KANURI: thank you]",
+      "english": "thank you",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0005",
+      "kind": "word",
+      "category": "greetings",
+      "kanuri": "[KANURI: goodbye]",
+      "english": "goodbye",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0006",
+      "kind": "word",
+      "category": "family",
+      "kanuri": "[KANURI: mother]",
+      "english": "mother",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0007",
+      "kind": "word",
+      "category": "family",
+      "kanuri": "[KANURI: father]",
+      "english": "father",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0008",
+      "kind": "word",
+      "category": "family",
+      "kanuri": "[KANURI: child]",
+      "english": "child",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0009",
+      "kind": "word",
+      "category": "family",
+      "kanuri": "[KANURI: friend]",
+      "english": "friend",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0010",
+      "kind": "word",
+      "category": "numbers",
+      "kanuri": "[KANURI: one]",
+      "english": "one",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0011",
+      "kind": "word",
+      "category": "numbers",
+      "kanuri": "[KANURI: two]",
+      "english": "two",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0012",
+      "kind": "word",
+      "category": "numbers",
+      "kanuri": "[KANURI: three]",
+      "english": "three",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0013",
+      "kind": "word",
+      "category": "food",
+      "kanuri": "[KANURI: water]",
+      "english": "water",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0014",
+      "kind": "word",
+      "category": "food",
+      "kanuri": "[KANURI: bread]",
+      "english": "bread",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0015",
+      "kind": "phrase",
+      "category": "market",
+      "kanuri": "[KANURI: how much?]",
+      "english": "how much?",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0016",
+      "kind": "word",
+      "category": "health",
+      "kanuri": "[KANURI: clinic]",
+      "english": "clinic",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0017",
+      "kind": "word",
+      "category": "health",
+      "kanuri": "[KANURI: help]",
+      "english": "help",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0018",
+      "kind": "proverb",
+      "kanuri": "[KANURI: sample proverb 1]",
+      "english": "Sample proverb 1: a real Kanuri proverb will appear here.",
+      "note": "What the proverb means, and when people say it, will appear here.",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0019",
+      "kind": "proverb",
+      "kanuri": "[KANURI: sample proverb 2]",
+      "english": "Sample proverb 2: a real Kanuri proverb will appear here.",
+      "note": "What the proverb means, and when people say it, will appear here.",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    }
+  ],
+  "stories": [
+    {
+      "id": "S001",
+      "titleKanuri": "[KANURI: sample story for children]",
+      "titleEnglish": "Sample story for children",
+      "level": "kids",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder",
+      "lines": [
+        {
+          "kanuri": "[KANURI: sample story for children, line 1]",
+          "english": "Line 1 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story for children, line 2]",
+          "english": "Line 2 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story for children, line 3]",
+          "english": "Line 3 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story for children, line 4]",
+          "english": "Line 4 of a real Kanuri story will appear here, with its translation."
+        }
+      ]
+    },
+    {
+      "id": "S002",
+      "titleKanuri": "[KANURI: sample story]",
+      "titleEnglish": "Sample story",
+      "level": "all",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder",
+      "lines": [
+        {
+          "kanuri": "[KANURI: sample story, line 1]",
+          "english": "Line 1 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story, line 2]",
+          "english": "Line 2 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story, line 3]",
+          "english": "Line 3 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story, line 4]",
+          "english": "Line 4 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story, line 5]",
+          "english": "Line 5 of a real Kanuri story will appear here, with its translation."
+        }
+      ]
+    }
+  ]
+}

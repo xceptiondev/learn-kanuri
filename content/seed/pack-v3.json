@@ -1,6 +1,6 @@
 {
   "format": "learn-kanuri-pack",
-  "version": 2,
+  "version": 3,
   "entries": [
     {
       "id": "K0001",
@@ -171,6 +171,84 @@
       "orthography": "standard",
       "source": "placeholder — awaiting verified content",
       "licence": "placeholder"
+    },
+    {
+      "id": "K0018",
+      "kind": "proverb",
+      "kanuri": "[KANURI: sample proverb 1]",
+      "english": "Sample proverb 1: a real Kanuri proverb will appear here.",
+      "note": "What the proverb means, and when people say it, will appear here.",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    },
+    {
+      "id": "K0019",
+      "kind": "proverb",
+      "kanuri": "[KANURI: sample proverb 2]",
+      "english": "Sample proverb 2: a real Kanuri proverb will appear here.",
+      "note": "What the proverb means, and when people say it, will appear here.",
+      "orthography": "standard",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder"
+    }
+  ],
+  "stories": [
+    {
+      "id": "S001",
+      "titleKanuri": "[KANURI: sample story for children]",
+      "titleEnglish": "Sample story for children",
+      "level": "kids",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder",
+      "lines": [
+        {
+          "kanuri": "[KANURI: sample story for children, line 1]",
+          "english": "Line 1 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story for children, line 2]",
+          "english": "Line 2 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story for children, line 3]",
+          "english": "Line 3 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story for children, line 4]",
+          "english": "Line 4 of a real Kanuri story will appear here, with its translation."
+        }
+      ]
+    },
+    {
+      "id": "S002",
+      "titleKanuri": "[KANURI: sample story]",
+      "titleEnglish": "Sample story",
+      "level": "all",
+      "source": "placeholder — awaiting verified content",
+      "licence": "placeholder",
+      "lines": [
+        {
+          "kanuri": "[KANURI: sample story, line 1]",
+          "english": "Line 1 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story, line 2]",
+          "english": "Line 2 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story, line 3]",
+          "english": "Line 3 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story, line 4]",
+          "english": "Line 4 of a real Kanuri story will appear here, with its translation."
+        },
+        {
+          "kanuri": "[KANURI: sample story, line 5]",
+          "english": "Line 5 of a real Kanuri story will appear here, with its translation."
+        }
+      ]
     }
   ]
 }

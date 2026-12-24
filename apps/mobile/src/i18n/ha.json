@@ -140,7 +140,8 @@
     "wordsSub": "",
     "play": "",
     "learnTitle": "",
-    "learnSub": ""
+    "learnSub": "",
+    "storiesSub": ""
   },
   "profile": {
     "title": "",
@@ -206,7 +207,8 @@
     "example": "",
     "note": "",
     "notFoundTitle": "",
-    "notFoundBody": ""
+    "notFoundBody": "",
+    "proverb": ""
   },
   "categories": {
     "greetings": "",
@@ -267,6 +269,39 @@
     "words100": "",
     "words100How": "",
     "xp500": "",
-    "xp500How": ""
+    "xp500How": "",
+    "firstStory": "",
+    "firstStoryHow": ""
+  },
+  "stories": {
+    "title": "",
+    "subtitle": "",
+    "readAlong": "",
+    "readFromHere": "",
+    "stop": "",
+    "translation": "",
+    "translationShort": "",
+    "lines_one": "",
+    "lines_other": "",
+    "continueAt": "",
+    "finished": "",
+    "forKids": "",
+    "lineSample": "",
+    "sampleNotice": "",
+    "tapToHear": "",
+    "tapToFollow": "",
+    "theEnd": "",
+    "readAgain": "",
+    "noneTitle": "",
+    "noneBody": "",
+    "notFoundTitle": "",
+    "notFoundBody": ""
+  },
+  "proverbs": {
+    "title": "",
+    "subtitle": "",
+    "meaning": "",
+    "noneTitle": "",
+    "noneBody": ""
   }
 }

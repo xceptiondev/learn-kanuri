@@ -80,7 +80,7 @@ export default function EntryScreen() {
       hero={
         <PageHero
           title={entry.english}
-          subtitle={entry.kind === 'phrase' ? t('entry.phrase') : t('entry.word')}
+          subtitle={entry.kind === 'phrase' ? t('entry.phrase') : entry.kind === 'proverb' ? t('entry.proverb') : t('entry.word')}
           onBack={back}
           backLabel={t('common.back')}
           right={saveButton}
@@ -130,7 +130,7 @@ export default function EntryScreen() {
 
       {entry.note ? (
         <Card tinted>
-          <AppText variant="small">{t('entry.note')}</AppText>
+          <AppText variant="small">{entry.kind === 'proverb' ? t('proverbs.meaning') : t('entry.note')}</AppText>
           <AppText variant="body">{entry.note}</AppText>
         </Card>
       ) : null}

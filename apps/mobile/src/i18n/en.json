@@ -140,7 +140,8 @@
     "wordsSub": "Tap a card to see and hear it",
     "play": "Play",
     "learnTitle": "Play and learn",
-    "learnSub": "Little lessons with big buttons"
+    "learnSub": "Little lessons with big buttons",
+    "storiesSub": "Listen and read along"
   },
   "profile": {
     "title": "Profile",
@@ -206,7 +207,8 @@
     "example": "Example",
     "note": "Tip",
     "notFoundTitle": "Word not found",
-    "notFoundBody": "It may have been removed in a content update."
+    "notFoundBody": "It may have been removed in a content update.",
+    "proverb": "Proverb"
   },
   "categories": {
     "greetings": "Greetings",
@@ -267,6 +269,39 @@
     "words100": "100 words",
     "words100How": "Learn 100 words",
     "xp500": "500 XP",
-    "xp500How": "Earn 500 XP"
+    "xp500How": "Earn 500 XP",
+    "firstStory": "First story",
+    "firstStoryHow": "Read a story to the end"
+  },
+  "stories": {
+    "title": "Stories",
+    "subtitle": "Read along, line by line",
+    "readAlong": "Read along",
+    "readFromHere": "Read from here",
+    "stop": "Stop",
+    "translation": "Show translation",
+    "translationShort": "Translation",
+    "lines_one": "{{count}} line",
+    "lines_other": "{{count}} lines",
+    "continueAt": "Line {{n}} of {{total}}",
+    "finished": "Finished",
+    "forKids": "Kids",
+    "lineSample": "Sample line {{n}}",
+    "sampleNotice": "Sample story: the real Kanuri lines are being checked by language reviewers. You can already try how read-along works.",
+    "tapToHear": "Plays this line",
+    "tapToFollow": "Highlights this line",
+    "theEnd": "The end",
+    "readAgain": "Read again",
+    "noneTitle": "No stories yet",
+    "noneBody": "Stories appear here as soon as language reviewers approve them.",
+    "notFoundTitle": "Story not found",
+    "notFoundBody": "It may have been removed in a content update."
+  },
+  "proverbs": {
+    "title": "Proverbs",
+    "subtitle": "Wisdom of Borno",
+    "meaning": "Meaning",
+    "noneTitle": "No proverbs yet",
+    "noneBody": "Proverbs appear here as soon as language reviewers approve them."
   }
 }

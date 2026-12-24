@@ -26,7 +26,8 @@ export function validatePack(pack, { categories, audioExists, audioBytes }) {
   let placeholders = 0;
   for (const [i, e] of pack.entries.entries()) {
     const where = `entry ${i} (${e?.id ?? 'no id'})`;
-    for (const field of ['id', 'kind', 'kanuri', 'english', 'source', 'licence', 'category']) {
+    const required = ['id', 'kind', 'kanuri', 'english', 'source', 'licence', ...(e.kind === 'proverb' ? [] : ['category'])];
+    for (const field of required) {
       if (typeof e[field] !== 'string' || e[field].trim().length === 0) problems.push(`${where}: missing ${field}`);
     }
     if (typeof e.id === 'string' && !/^[A-Za-z0-9_-]{1,64}$/.test(e.id)) problems.push(`${where}: id may only use letters, digits, - and _`);
@@ -45,6 +46,40 @@ export function validatePack(pack, { categories, audioExists, audioBytes }) {
       else if (!audioExists(e.audio)) problems.push(`${where}: recording ${e.audio} not found in content/audio`);
       else if (audioBytes(e.audio) > MAX_AUDIO_BYTES) problems.push(`${where}: recording ${e.audio} is larger than 1.5 MB`);
       else audioFiles.push(e.audio);
+    }
+  }
+  const storyIds = new Set();
+  for (const [i, st] of (pack.stories ?? []).entries()) {
+    const where = `story ${i} (${st?.id ?? 'no id'})`;
+    if (typeof st.id !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(st.id)) problems.push(`${where}: id may only use letters, digits, - and _`);
+    if (storyIds.has(st.id)) problems.push(`${where}: duplicate story id`);
+    storyIds.add(st.id);
+    for (const field of ['titleKanuri', 'titleEnglish', 'source', 'licence']) {
+      if (typeof st[field] !== 'string' || !st[field].trim()) problems.push(`${where}: missing ${field}`);
+      const p = textProblem(st[field]);
+      if (p) problems.push(`${where}: ${field} ${p}`);
+    }
+    if (!['kids', 'all'].includes(st.level)) problems.push(`${where}: level must be kids or all`);
+    if (!Array.isArray(st.lines) || st.lines.length === 0) {
+      problems.push(`${where}: has no lines`);
+      continue;
+    }
+    for (const [n, line] of st.lines.entries()) {
+      const at = `${where} line ${n + 1}`;
+      for (const field of ['kanuri', 'english']) if (typeof line[field] !== 'string' || !line[field].trim()) problems.push(`${at}: missing ${field}`);
+      for (const field of ['kanuri', 'english', 'hausa']) {
+        const p = textProblem(line[field]);
+        if (p) problems.push(`${at}: ${field} ${p}`);
+      }
+      if (typeof line.kanuri === 'string' && line.kanuri.startsWith('[KANURI:')) placeholders++;
+      if (line.audio !== undefined) {
+        const expected = `${st.id}-${String(n + 1).padStart(2, '0')}`;
+        const m = /^([A-Za-z0-9_-]{1,64})\.(m4a|mp3|wav)$/.exec(line.audio);
+        if (!m || m[1] !== expected) problems.push(`${at}: audio must be named ${expected}.m4a`);
+        else if (!audioExists(line.audio)) problems.push(`${at}: recording ${line.audio} not found in content/audio`);
+        else if (audioBytes(line.audio) > MAX_AUDIO_BYTES) problems.push(`${at}: recording ${line.audio} is larger than 1.5 MB`);
+        else audioFiles.push(line.audio);
+      }
     }
   }
   return { problems, placeholders, audioFiles };

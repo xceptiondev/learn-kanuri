@@ -46,6 +46,31 @@ export async function importPack(db: SQLiteDatabase, pack: ContentPack): Promise
         buildSearchText(e, isPlaceholder(e.kanuri)),
       );
     }
+    await tx.runAsync('DELETE FROM story_lines');
+    await tx.runAsync('DELETE FROM stories');
+    for (const st of pack.stories) {
+      await tx.runAsync(
+        'INSERT INTO stories (id, title_kanuri, title_english, level, source, licence, pack_version) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        st.id,
+        st.titleKanuri,
+        st.titleEnglish,
+        st.level,
+        st.source,
+        st.licence,
+        pack.version,
+      );
+      for (const [i, line] of st.lines.entries()) {
+        await tx.runAsync(
+          'INSERT INTO story_lines (story_id, n, kanuri, english, hausa, audio) VALUES (?, ?, ?, ?, ?, ?)',
+          st.id,
+          i + 1,
+          line.kanuri,
+          line.english,
+          line.hausa ?? null,
+          line.audio ?? null,
+        );
+      }
+    }
     await tx.runAsync(
       "INSERT INTO app_settings (key, value) VALUES ('pack_version', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
       String(pack.version),

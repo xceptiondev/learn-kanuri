@@ -70,9 +70,8 @@ export default function KidsHome() {
         <KidsTile testID="kids-learn" icon={Gamepad2} color={colors.indigo600} label={t('kids.play')} onPress={() => router.push('/kids/learn')} />
         <KidsTile testID="kids-words" icon={Shapes} color={colors.green600} label={t('kids.words')} onPress={() => router.push('/kids/words')} />
       </View>
-      {/* Stories arrive in a later phase; shown now so children see what's coming. */}
       <View className="flex-row gap-3">
-        <KidsTile icon={Library} color={colors.clay600} label={t('kids.stories')} soon={t('common.soon')} />
+        <KidsTile testID="kids-stories" icon={Library} color={colors.clay600} label={t('kids.stories')} onPress={() => router.push('/kids/stories')} />
       </View>
 
       <AppText variant="small" className="text-center">

@@ -62,6 +62,6 @@ writeFileSync(
       : `export const AUDIO_ASSETS: Readonly<Record<string, number>> = {};\n`),
 );
 
-console.log(`Pack v${pack.version}: ${pack.entries.length} entries, ${audioFiles.length} recordings, ${placeholders} placeholders.`);
+console.log(`Pack v${pack.version}: ${pack.entries.length} entries, ${(pack.stories ?? []).length} stories, ${audioFiles.length} recordings, ${placeholders} placeholders.`);
 console.log(`SHA-256 ${sha256}`);
 if (placeholders > 0) console.warn('WARNING: placeholders present — not releasable as production content.');
