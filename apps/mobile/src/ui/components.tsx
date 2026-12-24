@@ -179,14 +179,17 @@ export function Card({
   onPress,
   label,
   tinted = false,
+  testID,
 }: {
   children: ReactNode;
   onPress?: () => void;
   label?: string;
   tinted?: boolean;
+  testID?: string;
 }) {
   const body = (
     <View
+      testID={onPress ? undefined : testID}
       className={`rounded-3xl p-5 gap-2 ${tinted ? 'bg-sand-100 dark:bg-indigo-700' : 'bg-white dark:bg-indigo-800'} border border-sand-200 dark:border-indigo-700`}
       style={{ elevation: 1 }}
     >
@@ -195,7 +198,7 @@ export function Card({
   );
   if (!onPress) return body;
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} className="min-h-[48px] active:opacity-80">
+    <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress} className="min-h-[48px] active:opacity-80">
       {body}
     </Pressable>
   );

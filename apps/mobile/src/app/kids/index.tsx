@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Library, Lock, Shapes, Sparkles } from 'lucide-react-native';
+import { Gamepad2, Library, Lock, Shapes, Sparkles } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 
@@ -66,9 +66,12 @@ export default function KidsHome() {
         )}
       </Card>
 
+      <View className="flex-row gap-3">
+        <KidsTile testID="kids-learn" icon={Gamepad2} color={colors.indigo600} label={t('kids.play')} onPress={() => router.push('/kids/learn')} />
+        <KidsTile testID="kids-words" icon={Shapes} color={colors.green600} label={t('kids.words')} onPress={() => router.push('/kids/words')} />
+      </View>
       {/* Stories arrive in a later phase; shown now so children see what's coming. */}
       <View className="flex-row gap-3">
-        <KidsTile testID="kids-words" icon={Shapes} color={colors.green600} label={t('kids.words')} onPress={() => router.push('/kids/words')} />
         <KidsTile icon={Library} color={colors.clay600} label={t('kids.stories')} soon={t('common.soon')} />
       </View>
 

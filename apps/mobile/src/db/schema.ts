@@ -68,6 +68,34 @@ export const MIGRATIONS: readonly string[] = [
     PRIMARY KEY (profile_id, entry_id)
   );
   `,
+  // v3 — Phase 3: learning progress, per learner, on the phone only
+  `
+  CREATE TABLE IF NOT EXISTS progress (
+    profile_id  TEXT NOT NULL REFERENCES learner_profiles (id) ON DELETE CASCADE,
+    entry_id    TEXT NOT NULL CHECK (length(entry_id) <= 64),
+    box         INTEGER NOT NULL DEFAULT 0 CHECK (box BETWEEN 0 AND 6),
+    due_day     TEXT NOT NULL CHECK (due_day GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    correct     INTEGER NOT NULL DEFAULT 0,
+    wrong       INTEGER NOT NULL DEFAULT 0,
+    last_seen   INTEGER NOT NULL,
+    PRIMARY KEY (profile_id, entry_id)
+  );
+  CREATE INDEX IF NOT EXISTS progress_due ON progress (profile_id, due_day);
+  CREATE TABLE IF NOT EXISTS lesson_progress (
+    profile_id   TEXT NOT NULL REFERENCES learner_profiles (id) ON DELETE CASCADE,
+    lesson_id    TEXT NOT NULL CHECK (length(lesson_id) <= 80),
+    stars        INTEGER NOT NULL CHECK (stars BETWEEN 0 AND 3),
+    best_score   INTEGER NOT NULL,
+    completed_at INTEGER NOT NULL,
+    PRIMARY KEY (profile_id, lesson_id)
+  );
+  CREATE TABLE IF NOT EXISTS activity (
+    profile_id  TEXT NOT NULL REFERENCES learner_profiles (id) ON DELETE CASCADE,
+    day         TEXT NOT NULL CHECK (day GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    xp          INTEGER NOT NULL DEFAULT 0 CHECK (xp >= 0),
+    PRIMARY KEY (profile_id, day)
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

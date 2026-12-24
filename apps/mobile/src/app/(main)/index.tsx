@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
-import { BookA, Flame, Library, MessageCircle, ScrollText, Sparkles, Star } from 'lucide-react-native';
+import { BookA, Flame, Library, MessageCircle, RotateCcw, ScrollText, Sparkles, Star } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
 import { audioSourceFor } from '../../audio/useListen';
+import { useLearning } from '../../learning/useLearning';
 import { kanuriOf } from '../../content/display';
 import { useWordOfDay } from '../../content/wordOfDay';
 import { useProfiles } from '../../profiles/ProfileContext';
@@ -19,6 +20,9 @@ export default function Home() {
   const { active } = useProfiles();
   const { entry } = useWordOfDay();
   const p = usePalette();
+  const learning = useLearning(active);
+  const stats = learning.stats;
+  const next = learning.next;
 
   const hero = (
     <Hero>
@@ -35,11 +39,10 @@ export default function Home() {
           <AppText variant="heroBody">{t('home.greetingSub')}</AppText>
         </View>
       </View>
-      {/* Progress is tracked from Phase 3; zeros are honest until then. */}
       <View className="mt-2 flex-row gap-2">
-        <StatChip icon={Flame} value="0" label={t('home.streak')} />
-        <StatChip icon={Star} value="0" label={t('home.xp')} />
-        <StatChip icon={BookA} value="0" label={t('home.words')} />
+        <StatChip icon={Flame} value={String(stats?.streak ?? 0)} label={t('home.streak')} />
+        <StatChip icon={Star} value={String(stats?.xp ?? 0)} label={t('home.xp')} />
+        <StatChip icon={BookA} value={String(stats?.wordsLearned ?? 0)} label={t('home.words')} />
       </View>
     </Hero>
   );
@@ -74,11 +77,34 @@ export default function Home() {
         )}
       </Card>
 
+      {stats && stats.due > 0 ? (
+        <Card testID="home-review" label={t('review.cardLabel', { count: stats.due })} onPress={() => router.push('/review')}>
+          <View className="flex-row items-center gap-3">
+            <RotateCcw size={22} color={p.accent} />
+            <View className="flex-1">
+              <AppText variant="heading">{t('review.title')}</AppText>
+              <AppText variant="muted">{t('review.dueCount', { count: stats.due })}</AppText>
+            </View>
+          </View>
+        </Card>
+      ) : null}
+
       <Card tinted>
-        <AppText variant="heading">{t('home.startTitle')}</AppText>
-        <AppText variant="muted">{t('home.startBody')}</AppText>
+        <AppText variant="heading">
+          {next ? (stats && stats.lessonsDone > 0 ? t('home.continueTitle') : t('home.startTitle')) : t('home.allDoneTitle')}
+        </AppText>
+        <AppText variant="muted">
+          {next
+            ? t('learn.lessonTitle', { unit: t(`categories.${next.category}`, { defaultValue: next.category }), n: next.number })
+            : t('home.allDoneBody')}
+        </AppText>
         <View className="mt-2">
-          <Button label={t('tabs.learn')} icon={Library} onPress={() => router.navigate('/learn')} />
+          <Button
+            testID="home-continue"
+            label={next ? t('home.startLesson') : t('tabs.learn')}
+            icon={Library}
+            onPress={() => (next ? router.push({ pathname: '/lesson/[id]', params: { id: next.id } }) : router.navigate('/learn'))}
+          />
         </View>
       </Card>
 
