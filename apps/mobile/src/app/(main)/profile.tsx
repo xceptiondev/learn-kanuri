@@ -1,8 +1,11 @@
-import { router } from 'expo-router';
-import { Settings, Users } from 'lucide-react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
+import { Settings, Star, Users } from 'lucide-react-native';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
+import { savedCount } from '../../content/entries';
 import { needsParentGate } from '../../profiles/guards';
 import { useProfiles } from '../../profiles/ProfileContext';
 import { avatarGlyph } from '../../ui/avatar';
@@ -11,6 +14,14 @@ import { AppText, Hero, ListGroup, ListRow, Screen, SectionTitle } from '../../u
 export default function ProfileTab() {
   const { t } = useTranslation();
   const { active } = useProfiles();
+  const db = useSQLiteContext();
+  const [saved, setSaved] = useState(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (active) void savedCount(db, active.id).then(setSaved);
+    }, [db, active]),
+  );
 
   const open = (dest: '/profiles' | '/settings') => {
     if (needsParentGate(active, dest === '/profiles' ? 'switch_profile' : 'open_settings')) {
@@ -40,6 +51,18 @@ export default function ProfileTab() {
 
   return (
     <Screen hero={hero}>
+      <SectionTitle>{t('profile.learning')}</SectionTitle>
+      <ListGroup>
+        <ListRow
+          testID="open-saved"
+          icon={Star}
+          tone="gold"
+          title={t('profile.saved')}
+          subtitle={t('profile.savedCount', { count: saved })}
+          onPress={() => router.navigate({ pathname: '/dictionary', params: { saved: '1' } })}
+        />
+      </ListGroup>
+
       <SectionTitle>{t('profile.settingsSection')}</SectionTitle>
       <ListGroup>
         <ListRow

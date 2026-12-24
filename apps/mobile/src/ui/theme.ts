@@ -94,6 +94,11 @@ export const MIN_TOUCH = 48; // dp, SPEC §5
 
 /** [foreground, background, purpose] — every pair must reach 4.5:1. */
 export const TEXT_PAIRS: [string, string, string][] = [
+  [colors.sand100, colors.clay600, 'kids word card: English on clay'],
+  [colors.sand100, colors.green600, 'kids word card: English on green'],
+  [colors.sand100, colors.indigo600, 'kids word card: English on indigo'],
+  [colors.sand50, colors.green600, 'phrase tag'],
+  [colors.indigo950, colors.gold500, 'listen button'],
   ['#7A6E5D', colors.sand50, 'light: input placeholder'],
   ['#9AA1CC', colors.indigo900, 'dark: input placeholder'],
   [colors.ink, colors.sand50, 'light: body text on page'],

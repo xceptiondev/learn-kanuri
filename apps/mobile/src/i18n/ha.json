@@ -56,8 +56,6 @@
     "greeting": "",
     "greetingSub": "",
     "wordOfDay": "",
-    "listen": "",
-    "audioSoon": "",
     "contentMissing": "",
     "streak": "",
     "xp": "",
@@ -84,27 +82,33 @@
   "dictionary": {
     "title": "",
     "subtitle": "",
-    "emptyTitle": "",
-    "emptyBody": "",
-    "point1": "",
-    "point2": "",
-    "point3": ""
+    "searchLabel": "",
+    "searchPlaceholder": "",
+    "clear": "",
+    "all": "",
+    "saved": "",
+    "count_one": "",
+    "count_other": "",
+    "firstResults": "",
+    "noResultsTitle": "",
+    "noResultsBody": "",
+    "noSavedTitle": "",
+    "noSavedBody": ""
   },
   "phrases": {
     "title": "",
     "subtitle": "",
-    "emptyTitle": "",
-    "emptyBody": "",
-    "point1": "",
-    "point2": "",
-    "point3": ""
+    "noneTitle": "",
+    "noneBody": ""
   },
   "kids": {
     "title": "",
     "subtitle": "",
     "words": "",
     "stories": "",
-    "grownUps": ""
+    "grownUps": "",
+    "wordsTitle": "",
+    "wordsSub": ""
   },
   "profile": {
     "title": "",
@@ -113,7 +117,10 @@
     "switchLearner": "",
     "switchLearnerSub": "",
     "settings": "",
-    "settingsSub": ""
+    "settingsSub": "",
+    "saved": "",
+    "savedCount_one": "",
+    "savedCount_other": ""
   },
   "profiles": {
     "title": "",
@@ -142,5 +149,48 @@
     "teen": "",
     "newcomer": "",
     "reader": ""
+  },
+  "audio": {
+    "listen": "",
+    "listenTo": "",
+    "stop": "",
+    "stopShort": "",
+    "notYet": "",
+    "notYetShort": ""
+  },
+  "entry": {
+    "word": "",
+    "phrase": "",
+    "saved": "",
+    "save": "",
+    "unsave": "",
+    "inKanuri": "",
+    "kanuriPending": "",
+    "kanuriPendingLong": "",
+    "english": "",
+    "hausa": "",
+    "hausaPending": "",
+    "example": "",
+    "note": "",
+    "notFoundTitle": "",
+    "notFoundBody": ""
+  },
+  "categories": {
+    "greetings": "",
+    "family": "",
+    "people": "",
+    "numbers": "",
+    "time": "",
+    "food": "",
+    "market": "",
+    "health": "",
+    "home": "",
+    "travel": "",
+    "farming": "",
+    "nature": "",
+    "school": "",
+    "faith": "",
+    "verbs": "",
+    "questions": ""
   }
 }

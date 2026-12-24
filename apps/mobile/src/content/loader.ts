@@ -6,7 +6,8 @@ import { Platform } from 'react-native';
 
 import { getSetting, inTransaction, setSetting } from '../db/schema';
 import { BUNDLED_PACK_ASSET, BUNDLED_PACK_MANIFEST } from './manifest';
-import { type ContentPack, type PackManifest, verifyPack } from './pack';
+import { type ContentPack, isPlaceholder, type PackManifest, verifyPack } from './pack';
+import { buildSearchText } from './search';
 
 export type LoadOutcome =
   | { status: 'up_to_date'; version: number }
@@ -22,8 +23,9 @@ export async function importPack(db: SQLiteDatabase, pack: ContentPack): Promise
     await tx.runAsync('DELETE FROM entries');
     for (const e of pack.entries) {
       await tx.runAsync(
-        `INSERT INTO entries (id, kind, kanuri, kanuri_ajami, english, hausa, category, orthography, dialect, source, licence, pack_version)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO entries (id, kind, kanuri, kanuri_ajami, english, hausa, category, orthography, dialect, source, licence, pack_version,
+                              part_of_speech, example_kanuri, example_english, note, audio, search_text)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         e.id,
         e.kind,
         e.kanuri,
@@ -36,6 +38,12 @@ export async function importPack(db: SQLiteDatabase, pack: ContentPack): Promise
         e.source,
         e.licence,
         pack.version,
+        e.partOfSpeech ?? null,
+        e.exampleKanuri ?? null,
+        e.exampleEnglish ?? null,
+        e.note ?? null,
+        e.audio ?? null,
+        buildSearchText(e, isPlaceholder(e.kanuri)),
       );
     }
     await tx.runAsync(
