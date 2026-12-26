@@ -21,3 +21,15 @@ jest.mock('expo-audio', () => {
     setAudioModeAsync: jest.fn(async () => {}),
   };
 });
+
+// Secure store: an in-memory stand-in for the Android Keystore-backed store.
+jest.mock('expo-secure-store', () => {
+  const store = new Map<string, string>();
+  return {
+    __store: store,
+    AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY: 0,
+    getItemAsync: jest.fn(async (k: string) => store.get(k) ?? null),
+    setItemAsync: jest.fn(async (k: string, v: string) => void store.set(k, v)),
+    deleteItemAsync: jest.fn(async (k: string) => void store.delete(k)),
+  };
+});

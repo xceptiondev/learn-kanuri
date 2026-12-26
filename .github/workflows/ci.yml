@@ -83,7 +83,8 @@ jobs:
         run: |
           out=$(./scripts/test-rls.sh)
           echo "$out"
-          test "$(echo "$out" | grep -c PASS)" -eq 11
+          test "$(echo "$out" | grep -c PASS)" -eq 17
+          ! echo "$out" | grep -q -E "FAIL|ERROR"
 
   secrets:
     name: Secret scan
