@@ -96,6 +96,34 @@ export const MIGRATIONS: readonly string[] = [
     PRIMARY KEY (profile_id, day)
   );
   `,
+  // v4 — Phase 4: stories (read-along) and reading progress
+  `
+  CREATE TABLE IF NOT EXISTS stories (
+    id            TEXT PRIMARY KEY CHECK (length(id) <= 64),
+    title_kanuri  TEXT NOT NULL,
+    title_english TEXT NOT NULL,
+    level         TEXT NOT NULL CHECK (level IN ('kids', 'all')),
+    source        TEXT NOT NULL,
+    licence       TEXT NOT NULL,
+    pack_version  INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS story_lines (
+    story_id  TEXT NOT NULL REFERENCES stories (id) ON DELETE CASCADE,
+    n         INTEGER NOT NULL CHECK (n >= 1),
+    kanuri    TEXT NOT NULL,
+    english   TEXT NOT NULL,
+    hausa     TEXT,
+    audio     TEXT,
+    PRIMARY KEY (story_id, n)
+  );
+  CREATE TABLE IF NOT EXISTS story_reads (
+    profile_id  TEXT NOT NULL REFERENCES learner_profiles (id) ON DELETE CASCADE,
+    story_id    TEXT NOT NULL CHECK (length(story_id) <= 64),
+    last_line   INTEGER NOT NULL DEFAULT 1,
+    finished_at INTEGER,
+    PRIMARY KEY (profile_id, story_id)
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

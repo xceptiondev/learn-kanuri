@@ -1,4 +1,4 @@
-import { BookA, Flame, GraduationCap, Library, Star } from 'lucide-react-native';
+import { BookA, BookOpen, Flame, GraduationCap, Library, Star } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
@@ -7,6 +7,7 @@ import { colors, usePalette } from '../theme';
 
 const ICONS: Record<BadgeId, typeof Star> = {
   firstLesson: GraduationCap,
+  firstStory: BookOpen,
   streak3: Flame,
   streak7: Flame,
   words25: BookA,

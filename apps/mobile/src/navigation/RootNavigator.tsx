@@ -45,6 +45,9 @@ export function RootNavigator() {
         <Stack.Screen name="entry/[id]" />
         <Stack.Screen name="lesson/[id]" />
         <Stack.Screen name="review" />
+        <Stack.Screen name="stories" />
+        <Stack.Screen name="story/[id]" />
+        <Stack.Screen name="proverbs" />
         <Stack.Screen name="script-test" />
         <Stack.Screen name="parent-gate" options={{ presentation: 'modal' }} />
       </Stack.Protected>

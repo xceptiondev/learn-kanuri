@@ -28,14 +28,41 @@ export const EntrySchema = z.object({
   licence: z.string().min(1).max(64),
 });
 
+const text = (max: number) => z.string().min(1).max(max);
+
+/** One line of a story: shown, read aloud and translated one at a time (read-along). */
+export const StoryLineSchema = z.object({
+  kanuri: text(500),
+  english: text(500),
+  hausa: z.string().max(500).optional(),
+  /** Recording of this line, named <storyId>-<NN>, e.g. S001-01.m4a. */
+  audio: z
+    .string()
+    .regex(/^[A-Za-z0-9_-]{1,64}\.(m4a|mp3|wav)$/)
+    .optional(),
+});
+
+export const StorySchema = z.object({
+  id: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
+  titleKanuri: text(120),
+  titleEnglish: text(120),
+  /** "kids" stories also appear in the Kids area. */
+  level: z.enum(['kids', 'all']),
+  source: text(200),
+  licence: text(100),
+  lines: z.array(StoryLineSchema).min(1).max(200),
+});
+
 export const PackSchema = z.object({
   format: z.literal('learn-kanuri-pack'),
   version: z.number().int().positive(),
   entries: z.array(EntrySchema).max(50_000),
+  stories: z.array(StorySchema).max(1_000).default([]),
 });
 
 export type PackEntry = z.infer<typeof EntrySchema>;
 export type ContentPack = z.infer<typeof PackSchema>;
+export type PackStory = z.infer<typeof StorySchema>;
 
 export interface PackManifest {
   version: number;

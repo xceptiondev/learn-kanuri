@@ -42,17 +42,19 @@ export function levelFor(xp: number): { level: number; current: number; next: nu
   return { level, current: LEVEL_XP.at(level - 1)!, next: LEVEL_XP.at(level) ?? null };
 }
 
-export type BadgeId = 'firstLesson' | 'streak3' | 'streak7' | 'words25' | 'words100' | 'xp500';
+export type BadgeId = 'firstLesson' | 'firstStory' | 'streak3' | 'streak7' | 'words25' | 'words100' | 'xp500';
 
 export interface BadgeFacts {
   lessonsDone: number;
   bestStreak: number;
   wordsLearned: number;
   xp: number;
+  storiesFinished: number;
 }
 
 export const BADGES: { id: BadgeId; earned: (f: BadgeFacts) => boolean }[] = [
   { id: 'firstLesson', earned: (f) => f.lessonsDone >= 1 },
+  { id: 'firstStory', earned: (f) => f.storiesFinished >= 1 },
   { id: 'streak3', earned: (f) => f.bestStreak >= 3 },
   { id: 'streak7', earned: (f) => f.bestStreak >= 7 },
   { id: 'words25', earned: (f) => f.wordsLearned >= 25 },

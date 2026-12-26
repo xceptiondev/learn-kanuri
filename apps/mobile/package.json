@@ -59,7 +59,7 @@
     "lint": "expo lint",
     "test": "jest",
     "test:ci": "jest --ci --coverage",
-    "build:pack": "node ../../content/tools/build-pack.mjs ../../content/seed/pack-v2.json",
+    "build:pack": "node ../../content/tools/build-pack.mjs ../../content/seed/pack-v3.json",
     "audit:runtime": "npm audit --omit=dev --audit-level=critical",
     "test:content": "node --test ../../content/tools/tests/*.test.mjs"
   },
