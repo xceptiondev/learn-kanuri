@@ -257,7 +257,7 @@ describe('account screen', () => {
     await waitFor(() => expect(server.rows('sync_days')).toEqual([expect.objectContaining({ day: '2026-12-26', xp: 25 })]));
     expect(await screen.findByText('Your progress is up to date.')).toBeTruthy();
 
-    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction', activityType: undefined });
     await fireEvent.press(screen.getByTestId('account-download'));
     await waitFor(() => expect(share).toHaveBeenCalled());
     const exported = JSON.parse((share.mock.calls[0]?.[0] as { message: string }).message);
