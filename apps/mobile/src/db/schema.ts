@@ -124,6 +124,16 @@ export const MIGRATIONS: readonly string[] = [
     PRIMARY KEY (profile_id, story_id)
   );
   `,
+  // v5 — Phase 5: optional account sync (adults only). Remembers when a saved
+  // word was removed, so the removal reaches the learner's other phones.
+  `
+  CREATE TABLE IF NOT EXISTS favourite_removals (
+    profile_id  TEXT NOT NULL REFERENCES learner_profiles (id) ON DELETE CASCADE,
+    entry_id    TEXT NOT NULL CHECK (length(entry_id) <= 64),
+    removed_at  INTEGER NOT NULL,
+    PRIMARY KEY (profile_id, entry_id)
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
