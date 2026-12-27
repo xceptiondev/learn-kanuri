@@ -102,9 +102,18 @@ export async function isSaved(db: Db, profileId: string, entryId: string): Promi
 export async function toggleSaved(db: Db, profileId: string, entryId: string, now = Date.now()): Promise<boolean> {
   if (await isSaved(db, profileId, entryId)) {
     await db.runAsync('DELETE FROM favourites WHERE profile_id = ? AND entry_id = ?', profileId, entryId);
+    // Kept so an account's other phones learn about the removal (Phase 5 sync).
+    await db.runAsync(
+      `INSERT INTO favourite_removals (profile_id, entry_id, removed_at) VALUES (?, ?, ?)
+       ON CONFLICT(profile_id, entry_id) DO UPDATE SET removed_at = excluded.removed_at`,
+      profileId,
+      entryId,
+      now,
+    );
     return false;
   }
   await db.runAsync('INSERT INTO favourites (profile_id, entry_id, created_at) VALUES (?, ?, ?)', profileId, entryId, now);
+  await db.runAsync('DELETE FROM favourite_removals WHERE profile_id = ? AND entry_id = ?', profileId, entryId);
   return true;
 }
 

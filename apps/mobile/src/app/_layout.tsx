@@ -14,6 +14,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { AccountProvider } from '../account/AccountContext';
 import { ensureBundledContent } from '../content/loader';
 import { getSetting, migrate } from '../db/schema';
 import i18n, { initI18n, pickLanguage } from '../i18n';
@@ -74,7 +75,9 @@ export default function RootLayout() {
       <StatusBar style="light" />
       <SQLiteProvider databaseName="learn-kanuri.db" onInit={initDatabase}>
         <ProfileProvider>
-          <AppShell />
+          <AccountProvider>
+            <AppShell />
+          </AccountProvider>
         </ProfileProvider>
       </SQLiteProvider>
     </ThemeProvider>

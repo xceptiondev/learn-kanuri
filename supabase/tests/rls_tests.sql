@@ -24,9 +24,9 @@ insert into public.entries (id, kind, kanuri, english, source, licence, status) 
   ('30000000-0000-0000-0000-000000000002', 'word', '[KANURI: draft]', 'draft', 'placeholder', 'n/a', 'draft');
 insert into public.audio_clips (id, entry_id, storage_path, duration_ms, sha256, contributor_id, is_community) values
   ('40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001', 'audio/x.m4a', 1200, repeat('a',64), '00000000-0000-0000-0000-00000000000b', true);
-insert into public.user_progress (user_id, lesson_id, xp) values
-  ('00000000-0000-0000-0000-00000000000a', '20000000-0000-0000-0000-000000000001', 50),
-  ('00000000-0000-0000-0000-00000000000b', '20000000-0000-0000-0000-000000000001', 70);
+insert into public.sync_lessons (user_id, lesson_id, stars, best_score, completed_at) values
+  ('00000000-0000-0000-0000-00000000000a', 'greetings-1', 1, 50, now()),
+  ('00000000-0000-0000-0000-00000000000b', 'greetings-1', 2, 70, now());
 insert into public.submissions (id, user_id, entry_id, storage_path, consent_publish) values
   ('50000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-00000000000a', '30000000-0000-0000-0000-000000000001', 'submissions/r1', true);
 
@@ -48,7 +48,7 @@ reset role;
 -- T2: anon cannot read any per-user data
 select pg_temp.act_as(null, 'anon');
 do $$ begin
-  begin perform 1 from public.user_progress; raise exception 'T2 FAIL anon read user_progress';
+  begin perform 1 from public.sync_lessons; raise exception 'T2 FAIL anon read sync_lessons';
   exception when insufficient_privilege then null; end;
   begin perform 1 from public.profiles; raise exception 'T2 FAIL anon read profiles';
   exception when insufficient_privilege then null; end;
@@ -59,19 +59,19 @@ reset role;
 -- T3: Alice sees only her own progress, cannot write Bob's
 select pg_temp.act_as('00000000-0000-0000-0000-00000000000a', 'authenticated');
 do $$ begin
-  assert (select count(*) from public.user_progress) = 1, 'T3a Alice should see only her row';
-  assert (select xp from public.user_progress) = 50, 'T3b wrong row visible';
-  update public.user_progress set xp = 9999 where user_id = '00000000-0000-0000-0000-00000000000b';
+  assert (select count(*) from public.sync_lessons) = 1, 'T3a Alice should see only her row';
+  assert (select best_score from public.sync_lessons) = 50, 'T3b wrong row visible';
+  update public.sync_lessons set best_score = 999 where user_id = '00000000-0000-0000-0000-00000000000b';
   begin
-    insert into public.user_progress (user_id, lesson_id, xp)
-      values ('00000000-0000-0000-0000-00000000000b', '20000000-0000-0000-0000-000000000001', 1);
+    insert into public.sync_lessons (user_id, lesson_id, stars, best_score, completed_at)
+      values ('00000000-0000-0000-0000-00000000000b', 'greetings-2', 1, 1, now());
     raise exception 'T3 FAIL Alice inserted a row for Bob';
   exception when insufficient_privilege or unique_violation then null; end;
   raise notice 'PASS T3 users isolated to their own progress';
 end $$;
 reset role;
 do $$ begin
-  assert (select xp from public.user_progress where user_id = '00000000-0000-0000-0000-00000000000b') = 70,
+  assert (select best_score from public.sync_lessons where user_id = '00000000-0000-0000-0000-00000000000b') = 70,
     'T3c Bob''s row was modified by Alice';
 end $$;
 

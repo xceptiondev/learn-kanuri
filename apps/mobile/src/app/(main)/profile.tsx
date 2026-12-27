@@ -1,10 +1,11 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Settings, Star, Users } from 'lucide-react-native';
+import { Cloud, Settings, Star, Users } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 
+import { useAccount } from '../../account/AccountContext';
 import { savedCount } from '../../content/entries';
 import { useLearning } from '../../learning/useLearning';
 import { needsParentGate } from '../../profiles/guards';
@@ -20,6 +21,9 @@ export default function ProfileTab() {
   const db = useSQLiteContext();
   const [saved, setSaved] = useState(0);
   const { stats } = useLearning(active);
+  const account = useAccount();
+  const showAccount = account.available && active?.ageBand === 'adult';
+  const accountOn = account.userId !== null && account.linkedProfileId === active?.id;
 
   useFocusEffect(
     useCallback(() => {
@@ -70,6 +74,22 @@ export default function ProfileTab() {
           onPress={() => router.navigate({ pathname: '/dictionary', params: { saved: '1' } })}
         />
       </ListGroup>
+
+      {showAccount ? (
+        <>
+          <SectionTitle>{t('account.title')}</SectionTitle>
+          <ListGroup>
+            <ListRow
+              testID="open-account"
+              icon={Cloud}
+              tone={accountOn ? 'green' : 'indigo'}
+              title={t('account.title')}
+              subtitle={accountOn ? t('account.rowSubOn') : t('account.rowSubOff')}
+              onPress={() => router.push('/account')}
+            />
+          </ListGroup>
+        </>
+      ) : null}
 
       <SectionTitle>{t('profile.settingsSection')}</SectionTitle>
       <ListGroup>

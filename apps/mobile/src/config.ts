@@ -29,7 +29,7 @@ const schema = z.object({
 
 export interface AppConfig {
   adsEnabled: boolean;
-  /** Present only once the online backend exists (Phase 3+); the app works offline without it. */
+  /** Set for builds that offer optional adult accounts (Phase 5); the app works fully offline without it. */
   supabase: { url: string; publishableKey: string } | null;
 }
 
@@ -43,7 +43,9 @@ export function parseConfig(env: RawEnv): AppConfig {
     EXPO_PUBLIC_SUPABASE_URL: blank(env.EXPO_PUBLIC_SUPABASE_URL),
     EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: blank(env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY),
   });
-  const url = e.EXPO_PUBLIC_SUPABASE_URL;
+  // Accept the project URL with or without an API path (…/rest/v1/) or trailing slash.
+  const url = e.EXPO_PUBLIC_SUPABASE_URL?.replace(/\/(rest|auth)\/v1\/?$/, '').replace(/\/+$/, '');
+  if (url !== undefined && /[?#]/.test(url)) throw new Error('Supabase URL must not carry a query or fragment.');
   const key = e.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if ((url === undefined) !== (key === undefined)) {
     throw new Error('Supabase URL and publishable key must be set together.');

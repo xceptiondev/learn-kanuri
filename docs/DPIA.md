@@ -33,6 +33,8 @@ The app serves children (Kids mode under 13, Teen mode 13–17), handles voice r
 ## 5. Cross-border transfers
 Supabase, Sentry and Google may store data outside Nigeria. The hosting region and the transfer basis under the GAID must be documented before launch (Decision D4). **Reviewer: confirm whether approval or another safeguard is required.**
 
+**Update (Phase 5, Dec 2026):** the Supabase project was created in a **Europe** region (Supabase offers no African region). Adult account data is therefore transferred from Nigeria to the EU: email address, sign-in records, and learning progress (lessons, review state, saved words, daily points, story position) — see `supabase/migrations/0002_sync_on_device.sql`. No nickname, age, device identifiers or under-18 data is sent. The EU is not yet confirmed as an adequate destination under the NDPA/GAID, so before launch: (a) record the transfer basis (consent at sign-up is in place via `consent_records`, document version `account-notice-2026-12`; a contractual safeguard with Supabase — their DPA — should be added), (b) sign Supabase's DPA, (c) state the transfer in the privacy policy (Phase 7).
+
 ## 6. Risks and mitigations
 
 | Risk | Likelihood | Severity | Mitigation | Residual |
