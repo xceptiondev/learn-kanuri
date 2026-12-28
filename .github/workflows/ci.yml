@@ -83,8 +83,32 @@ jobs:
         run: |
           out=$(./scripts/test-rls.sh)
           echo "$out"
-          test "$(echo "$out" | grep -c PASS)" -eq 24
+          test "$(echo "$out" | grep -c PASS)" -eq 30
           ! echo "$out" | grep -q -E "FAIL|ERROR"
+
+  publish-tool:
+    name: Recording publish tool (ffmpeg checks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install ffmpeg and the tool
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          cd tools/publish-clips && npm ci --no-audit --no-fund
+      - name: Tests (re-encode, metadata removed, non-audio refused)
+        run: cd tools/publish-clips && npm test
+      - name: Staff website builds and passes its checks
+        run: |
+          cd admin
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
 
   secrets:
     name: Secret scan

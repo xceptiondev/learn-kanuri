@@ -1,0 +1,14 @@
+{
+  "name": "learn-kanuri-publish-clips",
+  "private": true,
+  "type": "module",
+  "description": "Cleans and publishes approved community recordings (run by GitHub Actions).",
+  "scripts": {
+    "test": "node --test tests/lib.test.mjs",
+    "publish-clips": "node publish.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0"
+  },
+  "engines": { "node": ">=22" }
+}

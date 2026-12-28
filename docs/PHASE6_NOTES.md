@@ -25,3 +25,28 @@ Phase 6 comes in two parts. **6a** (this note) is the server rules and the app.
 
 ## Testing on a phone
 Recording needs an account. Until SMTP is set up, sign in by pasting the email's Log In link. A new account must wait 24 hours before recording unless it has a staff role (added in 6b). No community recordings exist until 6b publishes approved ones.
+
+## 6b: staff website and publishing
+
+### Staff website (`admin/`, GitHub Pages)
+- Sign-in: email + password, then a 6-digit code from an authenticator app (set up on first sign-in by scanning a QR code). The session lasts only while the browser tab is open and ends after 30 minutes idle.
+- **Review queue**: listen (5-minute private links), see the word it should be, approve or reject with a private note, ban the contributor.
+- **Reports**: child-safety reports first; restore, keep hidden, or remove for good; ban.
+- **Settings**: pause or resume community recording for everyone.
+- **Audit log**: every staff action, read-only.
+- The page holds only public values. Every action is a database function that checks the staff role **and** the authenticator sign-in (`aal2`) and writes the audit row (migration 0004, tests M1–M6). A stolen staff password alone can do nothing. Strict Content-Security-Policy, no third-party scripts, nothing written with innerHTML, not indexed by search engines.
+
+### Publishing (`tools/publish-clips/`, workflow every 15 minutes)
+Approved recordings are downloaded, checked with ffprobe (one audio stream, 0.2–15 s), re-encoded to mono AAC with all metadata removed, uploaded to the public `audio` bucket, listed in `audio_clips`, and the raw upload is deleted. Files that fail the check are rejected automatically. The same run deletes queued files (rejected uploads, removed clips, deleted accounts' recordings). Logs show counts only.
+
+### Owner's setup (once)
+1. **Apply the new database rules**: Actions → *Supabase database migrations* → dry run, then *apply* (adds 0003 and 0004).
+2. **Make a staff account**: Supabase → Authentication → Users → *Add user* → *Create new user*: your staff email, a strong password, tick *Auto Confirm User*.
+3. **Give it the admin role**: Supabase → SQL Editor → run (with your staff email):
+   ```sql
+   insert into public.user_roles (user_id, role)
+   select id, 'admin' from auth.users where email = 'your-staff-email@example.com';
+   ```
+   To let your app account record straight away for testing (skipping the 24-hour wait), you can also give that account `'moderator'` the same way.
+4. **Turn on the website**: GitHub repo → Settings → Pages → Source: *GitHub Actions*. Then Actions → *Staff website (GitHub Pages)* → Run workflow. The site is at `https://xceptiondev.github.io/learn-kanuri/`.
+5. **Let the publisher work**: Supabase → Project Settings → API Keys → *Secret keys* → create one and copy it straight into a GitHub repository secret named `SUPABASE_SECRET_KEY`. Never paste it anywhere else.

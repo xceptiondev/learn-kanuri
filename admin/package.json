@@ -1,0 +1,17 @@
+{
+  "name": "learn-kanuri-admin",
+  "private": true,
+  "type": "module",
+  "description": "Staff website for reviewing community recordings (GitHub Pages).",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "engines": { "node": ">=22" }
+}

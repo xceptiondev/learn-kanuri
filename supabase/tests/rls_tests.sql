@@ -93,19 +93,20 @@ select pg_temp.act_as('00000000-0000-0000-0000-00000000000a', 'authenticated');
 do $$ begin
   begin perform public.moderate_submission('50000000-0000-0000-0000-000000000001', true);
     raise exception 'T5 FAIL normal user moderated a submission';
-  exception when raise_exception then
-    if sqlerrm not like 'not authorized%' then raise; end if;
+  exception when insufficient_privilege then null;
   end;
   assert (select count(*) from public.moderation_actions) = 0, 'T5 user can read audit log';
   raise notice 'PASS T5a normal user blocked from moderation';
 end $$;
 reset role;
 select pg_temp.act_as('00000000-0000-0000-0000-00000000000c', 'authenticated');
+select set_config('request.jwt.claims', '{"aal": "aal2"}', false);
 select public.moderate_submission('50000000-0000-0000-0000-000000000001', true, 'clear audio');
 do $$ begin
   assert (select count(*) from public.moderation_actions where action = 'approve_submission') = 1, 'T5b audit row missing';
   raise notice 'PASS T5b moderator action approved and audited';
 end $$;
+select set_config('request.jwt.claims', '', false);
 reset role;
 
 -- T6: clients cannot insert submissions directly (Edge Function only)
