@@ -1,4 +1,4 @@
-/* eslint-disable security/detect-object-injection, security/detect-possible-timing-attacks -- test-only fake; keys come from the app's own fixed table and column names */
+/* eslint-disable security/detect-object-injection -- test-only fake; keys come from the app's own fixed table and column names */
 /**
  * Test-only stand-in for the Supabase client: an in-memory server with the
  * same rules the real database enforces for the app (own rows only, upsert by
