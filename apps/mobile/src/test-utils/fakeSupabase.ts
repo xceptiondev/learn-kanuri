@@ -24,7 +24,8 @@ export function createFakeServer() {
   };
   const emails = new Map<string, string>(); // email -> user id
   const sentCodes = new Map<string, string>();
-  return { tables, rows, emails, sentCodes, offline: false };
+  const sentLinks = new Map<string, string>(); // token hash -> email
+  return { tables, rows, emails, sentCodes, sentLinks, offline: false };
 }
 export type FakeServer = ReturnType<typeof createFakeServer>;
 
@@ -105,10 +106,18 @@ export function createFakeClient(server: FakeServer) {
         const offline = down();
         if (offline) return offline;
         server.sentCodes.set(email, '123456');
+        server.sentLinks.set(`hash${'0'.repeat(30)}${server.sentLinks.size}`, email);
         return { data: {}, error: null };
       },
-      verifyOtp: async ({ email, token }: { email: string; token: string }) => {
-        if (server.sentCodes.get(email) !== token) return { data: { user: null }, error: { message: 'Token has expired or is invalid' } };
+      verifyOtp: async (p: { email?: string; token?: string; token_hash?: string }) => {
+        let email = p.email ?? '';
+        if (p.token_hash !== undefined) {
+          email = server.sentLinks.get(p.token_hash) ?? '';
+          server.sentLinks.delete(p.token_hash); // links work once
+          if (!email) return { data: { user: null }, error: { message: 'Email link is invalid or has expired' } };
+        } else if (server.sentCodes.get(email) !== p.token) {
+          return { data: { user: null }, error: { message: 'Token has expired or is invalid' } };
+        }
         let id = server.emails.get(email);
         if (!id) {
           id = `00000000-0000-0000-0000-${String(server.emails.size + 1).padStart(12, '0')}`;

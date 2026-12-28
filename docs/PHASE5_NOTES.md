@@ -28,7 +28,7 @@ Rules only ever keep the better or newer value, so any order of syncs from any n
    - `SUPABASE_ACCESS_TOKEN` — create at supabase.com → Account → Access Tokens.
    - `SUPABASE_DB_PASSWORD` — the database password chosen when the project was created.
 2. **Run the migrations**: Actions → *Supabase database migrations* → Run workflow (dry run first, then again with *apply* ticked).
-3. **Email template**: Supabase → Authentication → Emails → *Magic Link* and *Confirm signup*: make the message show the code `{{ .Token }}` (the app asks for the code, not a link).
+3. **Email template**: Supabase → Authentication → Emails → *Magic Link* and *Confirm signup*: make the message show the code `{{ .Token }}`. Free projects can only edit templates once custom SMTP is set up (needs a domain) — see `LAUNCH_CHECKLIST.md`. Meanwhile the app accepts the pasted *Log In* link from the standard email.
 4. **Before launch**: custom SMTP (the built-in sender only emails project team members and is heavily rate-limited), Pro plan (free projects pause after 7 days idle), Supabase DPA, privacy policy and a web page for account deletion (Phase 7).
 
 ## Not done here / later

@@ -345,6 +345,11 @@
     "errorEmail": "Please enter a valid email address.",
     "errorCode": "That code didn't work. Check it, or ask for a new one.",
     "errorSend": "Couldn't send the code. Check your internet connection and try again in a minute.",
-    "errorGeneric": "Something went wrong. Please try again."
+    "errorGeneric": "Something went wrong. Please try again.",
+    "linkTitle": "No code in the email?",
+    "linkHelp": "Don't tap the Log In button in the email. Press and hold it, choose Copy link, then paste it here.",
+    "linkLabel": "Paste the Log In link",
+    "linkButton": "Sign in with the link",
+    "errorLink": "That link didn't work. Links work once and expire after an hour, so ask for a new email if needed."
   }
 }

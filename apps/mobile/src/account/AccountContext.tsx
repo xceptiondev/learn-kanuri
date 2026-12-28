@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
+import { config } from '../config';
 import { getSetting, setSetting } from '../db/schema';
 import { useProfiles } from '../profiles/ProfileContext';
 import { getSupabase } from './client';
@@ -26,6 +27,8 @@ interface AccountState {
   status: SyncStatus;
   requestCode: (email: string) => Promise<void>;
   verifyCode: (email: string, code: string, profileId: string) => Promise<void>;
+  /** Signs in with the link from the email (until the email can show a code). */
+  verifyLink: (link: string, profileId: string) => Promise<void>;
   syncNow: () => Promise<void>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
@@ -34,7 +37,16 @@ interface AccountState {
 
 const AccountCtx = createContext<AccountState | null>(null);
 
-export function AccountProvider({ children, client: injected }: { children: ReactNode; client?: SupabaseClient | null }) {
+export function AccountProvider({
+  children,
+  client: injected,
+  projectUrl = config.supabase?.url,
+}: {
+  children: ReactNode;
+  client?: SupabaseClient | null;
+  /** The project the sign-in link must point to (tests pass their own). */
+  projectUrl?: string;
+}) {
   const db = useSQLiteContext();
   const { active, profiles, ready } = useProfiles();
   const client = useMemo(() => (injected === undefined ? getSupabase() : injected), [injected]);
@@ -134,18 +146,29 @@ export function AccountProvider({ children, client: injected }: { children: Reac
     [client],
   );
 
-  const verifyCode = useCallback(
-    async (address: string, code: string, profileId: string) => {
+  const finishSignIn = useCallback(
+    async (profileId: string, verify: (c: SupabaseClient) => Promise<string>) => {
       if (!client) throw new Error('Accounts are not available in this version');
       const learner = profiles.find((p) => p.id === profileId);
       if (!learner || learner.ageBand !== 'adult') throw new Error('Accounts are for adults only');
-      const id = await service.verifyCode(client, address, code);
+      const id = await verify(client);
       await service.setUpAccount(client, id);
       await setSetting(db, LINKED, profileId);
       setLinked(profileId);
       setUserId(id);
     },
     [client, profiles, db],
+  );
+
+  const verifyCode = useCallback(
+    (address: string, code: string, profileId: string) => finishSignIn(profileId, (c) => service.verifyCode(c, address, code)),
+    [finishSignIn],
+  );
+
+  const verifyLink = useCallback(
+    (link: string, profileId: string) =>
+      finishSignIn(profileId, (c) => service.verifyLink(c, link, projectUrl ?? 'https://invalid.local')),
+    [finishSignIn, projectUrl],
   );
 
   const deleteAccount = useCallback(async () => {
@@ -173,12 +196,13 @@ export function AccountProvider({ children, client: injected }: { children: Reac
       status,
       requestCode,
       verifyCode,
+      verifyLink,
       syncNow: runSync,
       signOut,
       deleteAccount,
       exportData,
     }),
-    [client, userId, email, linkedProfileId, lastSync, status, requestCode, verifyCode, runSync, signOut, deleteAccount, exportData],
+    [client, userId, email, linkedProfileId, lastSync, status, requestCode, verifyCode, verifyLink, runSync, signOut, deleteAccount, exportData],
   );
 
   return <AccountCtx.Provider value={value}>{children}</AccountCtx.Provider>;
@@ -193,6 +217,7 @@ const OFFLINE_ONLY: AccountState = {
   status: 'idle',
   requestCode: async () => undefined,
   verifyCode: async () => undefined,
+  verifyLink: async () => undefined,
   syncNow: async () => undefined,
   signOut: async () => undefined,
   deleteAccount: async () => undefined,

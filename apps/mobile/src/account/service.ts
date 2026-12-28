@@ -87,6 +87,35 @@ export async function setUpAccount(client: SupabaseClient, userId: string): Prom
   if (consent.error) throw new Error(consent.error.message);
 }
 
+/**
+ * Reads the "Log In" link from Supabase's standard sign-in email, used until
+ * the project has its own email sender and the email can show a code.
+ * Only links to this app's own project are accepted.
+ */
+export function parseSignInLink(link: string, projectUrl: string): { tokenHash: string; type: 'magiclink' | 'signup' } | null {
+  let url: URL;
+  try {
+    url = new URL(link.trim());
+  } catch {
+    return null;
+  }
+  const project = new URL(projectUrl);
+  if (url.protocol !== 'https:' || url.host !== project.host || url.pathname !== '/auth/v1/verify') return null;
+  const token = url.searchParams.get('token') ?? '';
+  const type = url.searchParams.get('type');
+  if (!/^[A-Za-z0-9_-]{20,200}$/.test(token)) return null;
+  if (type !== 'magiclink' && type !== 'signup') return null;
+  return { tokenHash: token, type };
+}
+
+export async function verifyLink(client: SupabaseClient, link: string, projectUrl: string): Promise<string> {
+  const parsed = parseSignInLink(link, projectUrl);
+  if (!parsed) throw new Error('Not a sign-in link for this app');
+  const { data, error } = await client.auth.verifyOtp({ token_hash: parsed.tokenHash, type: parsed.type });
+  if (error || !data.user) throw new Error(error?.message ?? 'Sign-in failed');
+  return data.user.id;
+}
+
 /** Deletes the login and every row tied to it on the server (database cascade). */
 export async function deleteAccount(client: SupabaseClient): Promise<void> {
   const { error } = await client.rpc('delete_my_account');

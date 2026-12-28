@@ -345,6 +345,11 @@
     "errorEmail": "",
     "errorCode": "",
     "errorSend": "",
-    "errorGeneric": ""
+    "errorGeneric": "",
+    "linkTitle": "",
+    "linkHelp": "",
+    "linkLabel": "",
+    "linkButton": "",
+    "errorLink": ""
   }
 }
