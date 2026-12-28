@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 
 import { audioSourceFor } from '../../audio/useListen';
+import { CommunityClips } from '../../community/CommunityClips';
 import { kanuriOf } from '../../content/display';
 import { type Entry, getEntry, isSaved, toggleSaved } from '../../content/entries';
 import { useProfiles } from '../../profiles/ProfileContext';
@@ -117,6 +118,8 @@ export default function EntryScreen() {
           </AppText>
         )}
       </Card>
+
+      <CommunityClips entryId={entry.id} kanuriReady={kanuri !== null} />
 
       {entry.example_kanuri ? (
         <Card tinted>

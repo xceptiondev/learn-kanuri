@@ -20,6 +20,8 @@ export type SyncStatus = 'idle' | 'syncing' | 'done' | 'error';
 interface AccountState {
   /** False in builds without an online backend: the account screens stay hidden. */
   available: boolean;
+  /** The backend client (null without one). Row-level security limits what it can do. */
+  client: SupabaseClient | null;
   userId: string | null;
   email: string | null;
   linkedProfileId: string | null;
@@ -189,6 +191,7 @@ export function AccountProvider({
   const value = useMemo<AccountState>(
     () => ({
       available: client !== null,
+      client,
       userId,
       email,
       linkedProfileId,
@@ -210,6 +213,7 @@ export function AccountProvider({
 
 const OFFLINE_ONLY: AccountState = {
   available: false,
+  client: null,
   userId: null,
   email: null,
   linkedProfileId: null,

@@ -134,6 +134,16 @@ export const MIGRATIONS: readonly string[] = [
     PRIMARY KEY (profile_id, entry_id)
   );
   `,
+  // v6 — Phase 6: community recordings a learner chose to hide on this phone
+  // (works without an account; reporting needs one).
+  `
+  CREATE TABLE IF NOT EXISTS hidden_clips (
+    profile_id  TEXT NOT NULL REFERENCES learner_profiles (id) ON DELETE CASCADE,
+    clip_id     TEXT NOT NULL CHECK (length(clip_id) <= 64),
+    hidden_at   INTEGER NOT NULL,
+    PRIMARY KEY (profile_id, clip_id)
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
