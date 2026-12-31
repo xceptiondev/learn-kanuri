@@ -43,7 +43,7 @@ Standards: OWASP MASVS v2.1 (+ MASVS-PRIVACY), MASTG v2 for testing, OWASP ASVS 
 |---|---|---|---|---|---|
 | S1 | Auth | **S**poofing: credential stuffing / OTP brute force | T2, T3 | Passwordless OTP (6+ digit emailed code, done in Phase 5); Supabase auth rate limits; CAPTCHA on sign-in and Google sign-in still to add before launch | Phase 5 tests (sign-in flow); CAPTCHA: Phase 7 |
 | S2 | Auth redirect | **S**poofing: another app intercepts magic link | T1 | Sign-in uses a typed code, not a link, so there is no link to intercept. If links are added later: PKCE + verified Android App Links; no custom schemes | Phase 5: not applicable |
-| S3 | Admin | **S**poofing: stolen staff password | T3, T7 | MFA (TOTP) required; Edge Functions check `aal2` before privileged actions | Phase 6 |
+| S3 | Admin | **S**poofing: stolen staff password | T3, T7 | Staff website requires password + authenticator code; every staff database function checks role and `aal2`; session in sessionStorage, 30 min idle sign-out | `moderation_tests.sql` M1 ✅ |
 | S4 | Clone apps | **S**poofing: fake "Learn Kanuri" | T5 | Play App Signing, developer verification, Play Integrity on server for sensitive actions, published official link | Phase 8 |
 | T-1 | Content packs | **T**ampering: modified pack via proxy or storage | T1 | HTTPS + SHA-256 checksum from manifest; reject on mismatch | Phase 1 test |
 | T-2 | Database | **T**ampering: user edits another user's rows or roles | T1 | RLS forced on every table; column-level grants; roles only via SECURITY DEFINER functions | `rls_tests.sql` T3, T4, T9, T10 ✅ |

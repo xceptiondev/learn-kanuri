@@ -58,3 +58,6 @@ jest.mock('expo-secure-store', () => {
   };
 });
 
+
+// Keyboard handling: the library's own test stand-in (plain ScrollView).
+jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));

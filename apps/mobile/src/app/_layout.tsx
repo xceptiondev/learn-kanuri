@@ -13,6 +13,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 import { AccountProvider } from '../account/AccountContext';
 import { ensureBundledContent } from '../content/loader';
@@ -71,15 +72,17 @@ export default function RootLayout() {
   if (!fontsLoaded) return null;
 
   return (
-    <ThemeProvider value={navTheme}>
-      <StatusBar style="light" />
-      <SQLiteProvider databaseName="learn-kanuri.db" onInit={initDatabase}>
-        <ProfileProvider>
-          <AccountProvider>
-            <AppShell />
-          </AccountProvider>
-        </ProfileProvider>
-      </SQLiteProvider>
-    </ThemeProvider>
+    <KeyboardProvider>
+      <ThemeProvider value={navTheme}>
+        <StatusBar style="light" />
+        <SQLiteProvider databaseName="learn-kanuri.db" onInit={initDatabase}>
+          <ProfileProvider>
+            <AccountProvider>
+              <AppShell />
+            </AccountProvider>
+          </ProfileProvider>
+        </SQLiteProvider>
+      </ThemeProvider>
+    </KeyboardProvider>
   );
 }

@@ -1,0 +1,67 @@
+name: Publish community recordings
+
+# Every 15 minutes (and on demand): cleans approved recordings with ffmpeg
+# (re-encode, metadata removed), publishes them, and deletes files that should
+# go (rejected uploads, removed clips, deleted accounts' recordings).
+#
+# Needs one repository secret: SUPABASE_SECRET_KEY (sb_secret_...), made in
+# Supabase → Project Settings → API Keys. Until it is added, runs do nothing.
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-clips
+  cancel-in-progress: false
+
+env:
+  SUPABASE_URL: https://fkeoekcwxglutuzzfixy.supabase.co
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the secret is set
+        id: secret
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          if [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "::notice::SUPABASE_SECRET_KEY is not set yet, so nothing is published."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.secret.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.secret.outputs.ready == 'true'
+        with:
+          node-version: 22
+
+      - name: Install ffmpeg and the tool
+        if: steps.secret.outputs.ready == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          cd tools/publish-clips && npm ci --no-audit --no-fund
+
+      - name: Check the tool (tests with real ffmpeg)
+        if: steps.secret.outputs.ready == 'true'
+        run: cd tools/publish-clips && npm test
+
+      - name: Publish and clean up
+        if: steps.secret.outputs.ready == 'true'
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: cd tools/publish-clips && node publish.mjs
