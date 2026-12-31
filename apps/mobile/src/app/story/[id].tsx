@@ -3,7 +3,8 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { BookOpen, Eye, EyeOff, Play, RotateCcw, Square, Volume2 } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, type ScrollViewInstance, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import type { KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 
 import { audioSourceFor } from '../../audio/useListen';
 import { useReadAlong } from '../../audio/useReadAlong';
@@ -29,7 +30,7 @@ export default function StoryReader() {
   const [showTranslation, setShowTranslation] = useState(true);
   const [reachedEnd, setReachedEnd] = useState(false);
   const [earnedXp, setEarnedXp] = useState(0);
-  const scrollRef = useRef<ScrollViewInstance>(null);
+  const scrollRef = useRef<KeyboardAwareScrollViewRef>(null);
   const lineY = useRef(new Map<number, number>());
   const finishedOnce = useRef(false);
 

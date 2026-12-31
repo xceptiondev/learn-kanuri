@@ -1,7 +1,8 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { ChevronLeft, ChevronRight } from 'lucide-react-native';
 import { type ReactNode, type RefObject, useState } from 'react';
-import { type LayoutChangeEvent, Pressable, ScrollView, type ScrollViewInstance, Text, type TextProps, View } from 'react-native';
+import { type LayoutChangeEvent, Pressable, Text, type TextProps, View } from 'react-native';
+import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
@@ -26,7 +27,7 @@ export function Screen({
   children: ReactNode;
   scroll?: boolean;
   /** Lets a screen scroll itself, e.g. to follow a read-along. Pass it on the first render too: a ref added later is not attached. */
-  scrollRef?: RefObject<ScrollViewInstance | null>;
+  scrollRef?: RefObject<KeyboardAwareScrollViewRef | null>;
   /** Rendered edge to edge at the top, behind the status bar. */
   hero?: ReactNode;
   padded?: boolean;
@@ -37,10 +38,17 @@ export function Screen({
   return (
     <SafeAreaView className="flex-1 bg-sand-50 dark:bg-indigo-950" edges={hero ? ['left', 'right'] : ['top', 'left', 'right']}>
       {scroll ? (
-        <ScrollView ref={scrollRef} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1 }}>
+        // Edge-to-edge Android no longer resizes the window for the keyboard,
+        // so this scroll view moves the focused text field above it itself.
+        <KeyboardAwareScrollView
+          ref={scrollRef}
+          bottomOffset={24}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{ flexGrow: 1 }}
+        >
           {hero}
           {body}
-        </ScrollView>
+        </KeyboardAwareScrollView>
       ) : (
         <View className="flex-1">
           {hero}
