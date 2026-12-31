@@ -47,17 +47,17 @@ Standards: OWASP MASVS v2.1 (+ MASVS-PRIVACY), MASTG v2 for testing, OWASP ASVS 
 | S4 | Clone apps | **S**poofing: fake "Learn Kanuri" | T5 | Play App Signing, developer verification, Play Integrity on server for sensitive actions, published official link | Phase 8 |
 | T-1 | Content packs | **T**ampering: modified pack via proxy or storage | T1 | HTTPS + SHA-256 checksum from manifest; reject on mismatch | Phase 1 test |
 | T-2 | Database | **T**ampering: user edits another user's rows or roles | T1 | RLS forced on every table; column-level grants; roles only via SECURITY DEFINER functions | `rls_tests.sql` T3, T4, T9, T10 ✅ |
-| T-3 | Uploads | **T**ampering: malicious file (polyglot, oversized, metadata) | T2 | Signed upload URL to random path; bucket size/MIME limits; magic-byte check; ffmpeg re-encode; metadata stripped | Phase 6 |
+| T-3 | Uploads | **T**ampering: malicious file (polyglot, oversized, metadata) | T2 | Upload only to own folder with fixed name pattern (storage policy); bucket 1 MB + AAC/M4A only; filed via `submit_recording()` which checks ownership; ffmpeg probe + re-encode + metadata strip before publishing (6b) | `community_tests.sql` C2, C3 ✅; re-encode: 6b |
 | T-4 | App binary | **T**ampering: repackaged APK calling APIs | T1, T5 | Play Integrity verdict for uploads/account actions; RLS still enforces everything | Phase 8 |
 | R1 | Moderation | **R**epudiation: moderator denies an action | T7 | Append-only `moderation_actions`, written only inside the action function | `rls_tests.sql` T5b ✅ |
 | R2 | Consent | **R**epudiation: dispute over what the user agreed to | — | Append-only `consent_records` with document version | Phase 5 |
 | I1 | User data | **I**nformation disclosure: anon or other user reads profiles/progress | T1, T4 | RLS own-rows only; anon has no grants on user tables | `rls_tests.sql` T2, T3 ✅ |
 | I2 | Drafts | **I**nformation disclosure: unpublished content leaks | T4 | `status = 'published'` read policies | `rls_tests.sql` T1 ✅ |
-| I3 | Pending audio | **I**nformation disclosure: unmoderated audio reachable | T1 | Private bucket with no client policies; signed URLs only for staff | Phase 6 |
+| I3 | Pending audio | **I**nformation disclosure: unmoderated audio reachable | T1 | Private bucket: uploaders may only insert, nobody else has client access; staff listen via signed URLs (6b) | `community_tests.sql` C2 ✅ |
 | I4 | Device | **I**nformation disclosure: tokens in backups/logs | T8 | SecureStore only; Auto Backup exclusions; no PII logs; release logging off | Phase 5, MobSF |
 | I5 | Children | **I**nformation disclosure: child data sent to third parties | — | No account, no analytics, no AAID for under-18s; Kids mode has no ads, no Sentry | Phase 1/7/8 |
 | I6 | Contributor identity | **I**nformation disclosure: real names exposed | — | Credit copied only if opted in; public reads never join `profiles` | Schema review ✅ |
-| D1 | Uploads/reports | **D**enial of service: flooding | T2 | 20 uploads/day, 24 h account age, 30 reports/day, CAPTCHA, kill switch | `rls_tests.sql` T7 ✅ |
+| D1 | Uploads/reports | **D**enial of service: flooding | T2 | 25 uploads + 20 submissions/day, 24 h account age, 30 reports/day, kill switch (`community_uploads`); CAPTCHA before launch | `rls_tests.sql` T7, `community_tests.sql` C4, C5 ✅ |
 | D2 | Bandwidth | **D**enial of service / cost: scraping audio | T4 | Cached CDN egress, budget alerts, per-IP rate limits on functions | Phase 8 |
 | E1 | Roles | **E**levation: user grants self admin or unbans self | T1 | No client writes to `user_roles`; `is_banned` excluded from column grant | `rls_tests.sql` T4 ✅ |
 | E2 | Moderation | **E**levation: normal user calls moderation function | T1 | Role check inside SECURITY DEFINER function, `search_path = ''` | `rls_tests.sql` T5a ✅ |

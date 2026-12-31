@@ -9,6 +9,6 @@ $P -d postgres -c "create database $DB;"
 trap '$P -d postgres -c "drop database if exists $DB;"' EXIT
 $P -d "$DB" -f supabase/tests/_supabase_stub.sql
 for f in supabase/migrations/*.sql; do $P -d "$DB" -f "$f"; done
-for f in supabase/tests/rls_tests.sql supabase/tests/sync_tests.sql; do
+for f in supabase/tests/rls_tests.sql supabase/tests/sync_tests.sql supabase/tests/community_tests.sql; do
   $P -d "$DB" -f "$f" 2>&1 | grep -E "PASS|FAIL|ERROR"
 done

@@ -36,6 +36,7 @@ export function RootNavigator() {
       <Stack.Protected guard={g.main}>
         <Stack.Screen name="(main)" />
         <Stack.Screen name="account" />
+        <Stack.Screen name="record/[id]" />
       </Stack.Protected>
       <Stack.Protected guard={g.kids}>
         <Stack.Screen name="kids" />

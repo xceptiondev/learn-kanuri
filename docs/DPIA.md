@@ -58,3 +58,11 @@ Supabase, Sentry and Google may store data outside Nigeria. The hosting region a
 |---|---|---|---|
 | Controller | | | |
 | DPO / legal reviewer | | | |
+
+
+## Update — Phase 6 (community recordings), Dec 2026
+- **What is collected**: voice recordings of single words from adults (18+) with an account who choose to record; an optional credit name. Children and teens cannot record; Kids mode does not play community audio.
+- **Why**: to publish pronunciations in the app (purpose limitation unchanged; no research use without separate opt-in).
+- **Who can hear it**: reviewers first (private storage); everyone in the app only after approval and cleaning (re-encoding strips metadata).
+- **Retention and erasure**: raw recordings are kept until reviewed (rejected ones should be deleted by the 6b workflow); deleting the account deletes the person's submissions and published clips.
+- **Risks and controls**: abusive or identifying audio (review before publishing, report/hide, instant child-safety hide, bans, daily limits, off switch); re-identification of contributors (account ids never exposed to listeners; credit only if chosen).
