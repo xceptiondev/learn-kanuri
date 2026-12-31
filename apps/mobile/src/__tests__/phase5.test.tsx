@@ -17,7 +17,7 @@ jest.mock('expo-localization', () => ({ getLocales: () => [{ languageCode: 'en' 
 
 import { AccountProvider } from '../account/AccountContext';
 import { chunkedStore, CHUNK } from '../account/secureStorage';
-import { supabaseRemote } from '../account/service';
+import { parseSignInLink, supabaseRemote } from '../account/service';
 import { fromRemote, syncProfile } from '../account/sync';
 import AccountScreen from '../app/account';
 import { parseConfig } from '../config';
@@ -97,6 +97,27 @@ describe('secure session storage', () => {
     m.delete('k.1');
     expect(await s.getItem('k')).toBeNull();
     await expect(s.setItem('../etc', 'v')).rejects.toThrow('Unsupported storage key');
+  });
+});
+
+describe('sign-in link from the standard email', () => {
+  const project = 'https://fkeoekcwxglutuzzfixy.supabase.co';
+  const hash = 'a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6071829';
+
+  it('reads the Log In link for this project', () => {
+    expect(
+      parseSignInLink(` ${project}/auth/v1/verify?token=${hash}&type=magiclink&redirect_to=http://localhost:3000 `, project),
+    ).toEqual({ tokenHash: hash, type: 'magiclink' });
+    expect(parseSignInLink(`${project}/auth/v1/verify?token=${hash}&type=signup`, project)?.type).toBe('signup');
+  });
+
+  it('refuses links for other sites, other actions or odd tokens', () => {
+    expect(parseSignInLink(`https://evil.example/auth/v1/verify?token=${hash}&type=magiclink`, project)).toBeNull();
+    expect(parseSignInLink(`http://fkeoekcwxglutuzzfixy.supabase.co/auth/v1/verify?token=${hash}&type=magiclink`, project)).toBeNull();
+    expect(parseSignInLink(`${project}/auth/v1/verify?token=${hash}&type=recovery`, project)).toBeNull();
+    expect(parseSignInLink(`${project}/auth/v1/verify?token=short&type=magiclink`, project)).toBeNull();
+    expect(parseSignInLink(`${project}/auth/v1/other?token=${hash}&type=magiclink`, project)).toBeNull();
+    expect(parseSignInLink('not a link', project)).toBeNull();
   });
 });
 
@@ -206,7 +227,7 @@ describe('account screen', () => {
   const routes = (profiles: LearnerProfile[], client: unknown) => ({
     _layout: () => (
       <FakeProfiles initial={profiles}>
-        <AccountProvider client={client as SupabaseClient | null}>
+        <AccountProvider client={client as SupabaseClient | null} projectUrl="https://proj.supabase.co">
           <Slot />
         </AccountProvider>
       </FakeProfiles>
@@ -272,5 +293,26 @@ describe('account screen', () => {
     expect(server.rows('sync_days')).toEqual([]);
     expect(server.rows('profiles')).toEqual([]);
     expect(await mockDb.getFirstAsync("SELECT xp FROM activity WHERE profile_id = 'a1'")).toEqual({ xp: 25 }); // still on the phone
+  });
+
+  it('signs in with the pasted Log In link when the email has no code', async () => {
+    const server = createFakeServer();
+    const client = createFakeClient(server);
+    await renderRouter(routes([adult], client), { initialUrl: '/account' });
+    await fireEvent.changeText(await screen.findByTestId('account-email'), 'umar@example.com');
+    await fireEvent.press(screen.getByTestId('account-adult'));
+    await fireEvent.press(screen.getByTestId('account-agree'));
+    await fireEvent.press(screen.getByTestId('account-send'));
+    await screen.findByTestId('account-code-sent');
+    const [hash] = [...server.sentLinks.keys()];
+
+    await fireEvent.changeText(screen.getByTestId('account-link'), `https://elsewhere.example/auth/v1/verify?token=${hash}&type=magiclink`);
+    await fireEvent.press(screen.getByTestId('account-verify-link'));
+    expect(await screen.findByText(/That link didn't work/)).toBeTruthy();
+
+    await fireEvent.changeText(screen.getByTestId('account-link'), `https://proj.supabase.co/auth/v1/verify?token=${hash}&type=magiclink&redirect_to=http://localhost:3000`);
+    await fireEvent.press(screen.getByTestId('account-verify-link'));
+    expect(await screen.findByTestId('account-status')).toBeTruthy();
+    expect(server.rows('profiles')).toHaveLength(1);
   });
 });

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Check, CloudOff, Download, KeyRound, LogOut, Mail, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react-native';
+import { Check, CloudOff, Download, KeyRound, Link2, LogOut, Mail, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Share, TextInput, View } from 'react-native';
@@ -51,6 +51,7 @@ export default function AccountScreen() {
   const [agree, setAgree] = useState(false);
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
+  const [link, setLink] = useState('');
   const [step, setStep] = useState<'email' | 'code'>('email');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -213,6 +214,12 @@ export default function AccountScreen() {
       setCode('');
       setStep('email'); // ready for a later sign-in after sign-out
     }, t('account.errorCode'));
+  const verifyWithLink = () =>
+    guarded(async () => {
+      await account.verifyLink(link, active.id);
+      setLink('');
+      setStep('email');
+    }, t('account.errorLink'));
 
   return (
     <Screen hero={hero}>
@@ -277,6 +284,30 @@ export default function AccountScreen() {
             label={t('account.verify')}
             disabled={busy || !CodeSchema.safeParse(code).success}
             onPress={() => void verify()}
+          />
+          <AppText variant="heading" className="pt-2 text-base">
+            {t('account.linkTitle')}
+          </AppText>
+          <AppText variant="muted">{t('account.linkHelp')}</AppText>
+          <TextInput
+            testID="account-link"
+            accessibilityLabel={t('account.linkLabel')}
+            placeholder={t('account.linkLabel')}
+            placeholderTextColor={p.placeholder}
+            value={link}
+            onChangeText={(v) => setLink(v.slice(0, 2000))}
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="url"
+            className={inputClass}
+          />
+          <Button
+            testID="account-verify-link"
+            tone="secondary"
+            icon={Link2}
+            label={t('account.linkButton')}
+            disabled={busy || link.trim().length < 20}
+            onPress={() => void verifyWithLink()}
           />
           <Button
             tone="secondary"
