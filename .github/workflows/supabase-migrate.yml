@@ -59,7 +59,7 @@ jobs:
         run: |
           out=$(./scripts/test-rls.sh)
           echo "$out"
-          test "$(echo "$out" | grep -c PASS)" -eq 30
+          test "$(echo "$out" | grep -c PASS)" -eq 31
           ! echo "$out" | grep -q -E "FAIL|ERROR"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
