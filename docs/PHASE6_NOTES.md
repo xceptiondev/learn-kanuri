@@ -50,3 +50,8 @@ Approved recordings are downloaded, checked with ffprobe (one audio stream, 0.2�
    To let your app account record straight away for testing (skipping the 24-hour wait), you can also give that account `'moderator'` the same way.
 4. **Turn on the website**: GitHub repo → Settings → Pages → Source: *GitHub Actions*. Then Actions → *Staff website (GitHub Pages)* → Run workflow. The site is at `https://xceptiondev.github.io/learn-kanuri/`.
 5. **Let the publisher work**: Supabase → Project Settings → API Keys → *Secret keys* → create one and copy it straight into a GitHub repository secret named `SUPABASE_SECRET_KEY`. Never paste it anywhere else.
+
+### Note: table access for the publisher
+The project was created with "Grant API access to new tables automatically" off, so even the secret key's role (service_role) gets no table access unless a migration grants it. Migration 0005 grants the publisher exactly what it uses (test P1). Any future server job that uses the secret key needs its own grants the same way.
+
+GitHub runs scheduled workflows late when it is busy (often hours apart), so to publish straight after approving, run *Publish community recordings* by hand from the Actions tab.

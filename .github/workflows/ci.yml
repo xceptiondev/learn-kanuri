@@ -83,7 +83,7 @@ jobs:
         run: |
           out=$(./scripts/test-rls.sh)
           echo "$out"
-          test "$(echo "$out" | grep -c PASS)" -eq 30
+          test "$(echo "$out" | grep -c PASS)" -eq 31
           ! echo "$out" | grep -q -E "FAIL|ERROR"
 
   publish-tool:
