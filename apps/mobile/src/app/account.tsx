@@ -6,6 +6,7 @@ import { Pressable, Share, TextInput, View } from 'react-native';
 
 import { useAccount } from '../account/AccountContext';
 import { CodeSchema, EmailSchema } from '../account/service';
+import { openLegal } from '../legal/links';
 import { useProfiles } from '../profiles/ProfileContext';
 import { AppText, Button, Card, ListGroup, ListRow, PageHero, Screen, SectionTitle } from '../ui/components';
 import { usePalette } from '../ui/theme';
@@ -234,6 +235,9 @@ export default function AccountScreen() {
           {t('account.whereTitle')}
         </AppText>
         <AppText variant="muted">{t('account.where')}</AppText>
+        <Pressable testID="account-privacy-link" accessibilityRole="link" accessibilityLabel={t('legal.readPrivacy')} onPress={() => void openLegal('privacy')} className="min-h-[44px] justify-center">
+          <AppText className="font-bold text-indigo-700 underline dark:text-gold-400">{t('legal.readPrivacy')}</AppText>
+        </Pressable>
       </Card>
 
       {step === 'email' ? (

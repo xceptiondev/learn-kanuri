@@ -104,7 +104,7 @@ async function signOut() {
 }
 
 // ---------- Dashboard ----------------------------------------------------------
-const TABS = { queue: 'Review queue', reports: 'Reports', settings: 'Settings', audit: 'Audit log' };
+const TABS = { queue: 'Review queue', reports: 'Reports', clips: 'Published clips', settings: 'Settings', audit: 'Audit log' };
 let tab = 'queue';
 
 function shell(content, roles) {
@@ -235,6 +235,51 @@ async function reportsView(roles) {
   shell(h('section', {}, h('h2', {}, `Reports (${rows.length})`), list), roles);
 }
 
+let clipFilter = '';
+
+async function clipsView(roles) {
+  const filter = h('input', { 'aria-label': 'Word id, e.g. K0001', placeholder: 'Word id, e.g. K0001 (blank for all)', value: clipFilter, maxlength: 64 });
+  const search = h(
+    'form',
+    {
+      onsubmit: async (e) => {
+        e.preventDefault();
+        clipFilter = filter.value.trim();
+        await open('clips');
+      },
+    },
+    filter,
+    h('button', { type: 'submit' }, 'Show'),
+  );
+  const rows = await call('staff_published_clips', { p_entry_id: clipFilter || null });
+  const list = h('div', { class: 'list' });
+  if (!rows.length) list.append(h('p', {}, 'No published clips.'));
+  for (const r of rows) {
+    const remove = async () => {
+      if (!confirm('Remove this clip for good? This cannot be undone.')) return;
+      try {
+        await call('staff_resolve_clip', { p_clip_id: r.clip_id, p_decision: 'remove', p_note: 'removed from published list' });
+        say('Clip removed; its file will be deleted.', 'good');
+        await open('clips');
+      } catch (e) {
+        say(e.message, 'bad');
+      }
+    };
+    const url = publicAudioUrl(PROJECT_URL, r.storage_path);
+    list.append(
+      h(
+        'article',
+        { class: 'card' },
+        wordBlock(r.entry_id),
+        url ? h('audio', { controls: true, preload: 'none', src: url }) : h('span', { class: 'bad' }, 'Unexpected file path'),
+        h('p', { class: 'small' }, `${seconds(r.duration_ms)} · published ${when(r.created_at)} · credit: ${r.credit_name ?? 'none'}${r.hidden ? ' · hidden' : ''}`),
+        h('div', { class: 'buttons' }, h('button', { class: 'bad', onclick: remove }, 'Remove for good')),
+      ),
+    );
+  }
+  shell(h('section', {}, h('h2', {}, `Published clips (${rows.length}${rows.length === 200 ? '+' : ''})`), search, list), roles);
+}
+
 async function settingsView(roles) {
   const { data } = await sb.from('app_config').select('value').eq('key', 'community_uploads').maybeSingle();
   const on = data?.value === true;
@@ -278,7 +323,7 @@ async function auditView(roles) {
   shell(h('section', {}, h('h2', {}, 'Audit log (latest 200)'), h('p', { class: 'small' }, 'Every staff action is recorded here and cannot be changed.'), table), roles);
 }
 
-const VIEWS = { queue: queueView, reports: reportsView, settings: settingsView, audit: auditView };
+const VIEWS = { queue: queueView, reports: reportsView, clips: clipsView, settings: settingsView, audit: auditView };
 let currentRoles = [];
 
 async function open(next) {

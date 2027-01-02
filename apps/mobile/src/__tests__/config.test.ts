@@ -2,7 +2,7 @@ import { parseConfig } from '../config';
 
 describe('build config (Twelve-Factor III)', () => {
   test('defaults: no ads, fully offline', () => {
-    expect(parseConfig({})).toEqual({ adsEnabled: false, supabase: null });
+    expect(parseConfig({})).toEqual({ adsEnabled: false, supabase: null, legalUrl: 'https://xceptiondev.github.io/learn-kanuri' });
   });
 
   test('reads a complete online config', () => {
@@ -11,7 +11,7 @@ describe('build config (Twelve-Factor III)', () => {
       EXPO_PUBLIC_SUPABASE_URL: 'https://abc.supabase.co',
       EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_xyz',
     });
-    expect(c).toEqual({ adsEnabled: true, supabase: { url: 'https://abc.supabase.co', publishableKey: 'sb_publishable_xyz' } });
+    expect(c).toEqual({ adsEnabled: true, supabase: { url: 'https://abc.supabase.co', publishableKey: 'sb_publishable_xyz' }, legalUrl: 'https://xceptiondev.github.io/learn-kanuri' });
   });
 
   test('refuses a server secret in a public variable', () => {

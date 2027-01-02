@@ -19,6 +19,8 @@ export const colors = {
   indigo950: '#0F1430',
   gold400: '#E6BE6A',
   gold500: '#D9A441',
+  /** Darker gold for icons on light backgrounds: 4:1 contrast (gold-500 is only 2.1:1). */
+  goldDeep: '#A0701A',
   green600: '#2F6B3A',
   green700: '#24542D',
   clay600: '#A8432A',
@@ -59,7 +61,7 @@ export const palettes: Record<'light' | 'dark', Palette> = {
     placeholder: '#7A6E5D',
     primary: colors.indigo600,
     onPrimary: colors.white,
-    accent: colors.gold500,
+    accent: colors.goldDeep,
     tabBar: colors.white,
     tabActive: colors.indigo600,
     tabInactive: colors.inkMuted,

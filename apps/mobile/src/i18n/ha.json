@@ -410,5 +410,28 @@
     "micDenied": "",
     "sendFailed": "",
     "thanks": ""
+  },
+  "reminder": {
+    "section": "",
+    "toggle": "",
+    "offSub": "",
+    "onAt": "",
+    "timeLabel": "",
+    "at": "",
+    "title": "",
+    "body": "",
+    "channel": "",
+    "saved": "",
+    "off": "",
+    "denied": "",
+    "failed": ""
+  },
+  "legal": {
+    "privacy": "",
+    "terms": "",
+    "deleteInfo": "",
+    "opensBrowser": "",
+    "readPrivacy": "",
+    "readTerms": ""
   }
 }
