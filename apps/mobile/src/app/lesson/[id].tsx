@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { ArrowRight, Lock, RotateCcw, Star } from 'lucide-react-native';
+import { ArrowRight, Lock, RotateCcw, Star } from '../../ui/icons';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';

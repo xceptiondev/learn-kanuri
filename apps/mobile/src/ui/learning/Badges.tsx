@@ -1,4 +1,4 @@
-import { BookA, BookOpen, Flame, GraduationCap, Library, Star } from 'lucide-react-native';
+import { BookA, BookOpen, Flame, GraduationCap, Library, Star } from '../icons';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 

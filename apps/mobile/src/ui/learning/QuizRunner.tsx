@@ -1,4 +1,4 @@
-import { Check, CircleCheck, CircleX } from 'lucide-react-native';
+import { Check, CircleCheck, CircleX } from '../icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, TextInput, View } from 'react-native';

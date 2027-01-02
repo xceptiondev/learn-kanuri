@@ -1,4 +1,4 @@
-import { Pause, Volume2 } from 'lucide-react-native';
+import { Pause, Volume2 } from './icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 

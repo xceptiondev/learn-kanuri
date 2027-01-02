@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { BookOpen, Check, ChevronRight, Flame, Lock, RotateCcw, Star } from 'lucide-react-native';
+import { BookOpen, Check, ChevronRight, Flame, Lock, RotateCcw, Star } from '../icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 

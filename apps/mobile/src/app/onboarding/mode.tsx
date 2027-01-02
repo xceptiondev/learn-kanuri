@@ -1,5 +1,5 @@
 import { Redirect, router } from 'expo-router';
-import { MessageCircle, PenLine } from 'lucide-react-native';
+import { MessageCircle, PenLine } from '../../ui/icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';

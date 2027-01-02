@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Cloud, Settings, Star, Users } from 'lucide-react-native';
+import { Cloud, Settings, Star, Users } from '../../ui/icons';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';

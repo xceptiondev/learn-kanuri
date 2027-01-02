@@ -1,5 +1,6 @@
+import { memo } from 'react';
 import { router } from 'expo-router';
-import { ChevronRight, Star, Volume2 } from 'lucide-react-native';
+import { ChevronRight, Star, Volume2 } from './icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 
@@ -10,7 +11,8 @@ import { AppText } from './components';
 import { usePalette } from './theme';
 
 /** One word or phrase in a list. Opens its detail page. */
-export function EntryRow({ entry, saved = false }: { entry: Entry; saved?: boolean }) {
+/** Memoised: long word lists re-render only the rows that change. */
+export const EntryRow = memo(function EntryRow({ entry, saved = false }: { entry: Entry; saved?: boolean }) {
   const { t } = useTranslation();
   const p = usePalette();
   const kanuri = kanuriOf(entry);
@@ -54,7 +56,7 @@ export function EntryRow({ entry, saved = false }: { entry: Entry; saved?: boole
       <ChevronRight size={20} color={p.textMuted} />
     </Pressable>
   );
-}
+});
 
 export function Divider() {
   return <View className="mx-4 h-px bg-sand-200 dark:bg-indigo-700" />;

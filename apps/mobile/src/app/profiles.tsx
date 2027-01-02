@@ -1,5 +1,5 @@
 import { Redirect, router, useFocusEffect } from 'expo-router';
-import { Check, Settings, Trash, UserPlus } from 'lucide-react-native';
+import { Check, Settings, Trash, UserPlus } from '../ui/icons';
 import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, Text, View } from 'react-native';

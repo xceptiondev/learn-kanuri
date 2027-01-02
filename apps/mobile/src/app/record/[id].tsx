@@ -11,7 +11,7 @@ import {
 import { File } from 'expo-file-system';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Check, Mic, Pause, RotateCcw, Send, Square, Volume2 } from 'lucide-react-native';
+import { Check, Mic, Pause, RotateCcw, Send, Square, Volume2 } from '../../ui/icons';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, TextInput, View } from 'react-native';

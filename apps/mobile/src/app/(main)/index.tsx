@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { BookA, Flame, Library, MessageCircle, RotateCcw, ScrollText, Sparkles, Star } from 'lucide-react-native';
+import { BookA, Flame, Library, MessageCircle, RotateCcw, ScrollText, Sparkles, Star } from '../../ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 

@@ -1,7 +1,7 @@
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { EyeOff, Flag, Mic, MoreHorizontal, Pause, UserX, Volume2 } from 'lucide-react-native';
+import { EyeOff, Flag, Mic, MoreHorizontal, Pause, UserX, Volume2 } from '../ui/icons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';

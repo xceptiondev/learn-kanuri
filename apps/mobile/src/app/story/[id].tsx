@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { BookOpen, Eye, EyeOff, Play, RotateCcw, Square, Volume2 } from 'lucide-react-native';
+import { BookOpen, Eye, EyeOff, Play, RotateCcw, Square, Volume2 } from '../../ui/icons';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';

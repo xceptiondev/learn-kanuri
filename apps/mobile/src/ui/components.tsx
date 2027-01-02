@@ -1,5 +1,5 @@
-import type { LucideIcon } from 'lucide-react-native';
-import { ChevronLeft, ChevronRight } from 'lucide-react-native';
+import type { LucideIcon } from './icons';
+import { ChevronLeft, ChevronRight } from './icons';
 import { type ReactNode, type RefObject, useState } from 'react';
 import { type LayoutChangeEvent, Pressable, Text, type TextProps, View } from 'react-native';
 import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';

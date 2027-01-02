@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { Redirect, router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Check, FileText, Info, Languages, ShieldCheck, Trash2, Type, Users } from 'lucide-react-native';
+import { Check, FileText, Info, Languages, ShieldCheck, Trash2, Type, Users } from '../ui/icons';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 

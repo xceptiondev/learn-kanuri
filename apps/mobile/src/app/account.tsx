@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Check, CloudOff, Download, KeyRound, Link2, LogOut, Mail, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react-native';
+import { Check, CloudOff, Download, KeyRound, Link2, LogOut, Mail, RefreshCw, ShieldCheck, Trash2 } from '../ui/icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Share, TextInput, View } from 'react-native';
