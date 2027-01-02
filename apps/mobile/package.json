@@ -28,7 +28,7 @@
     "nativewind": "^4.2.7",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-i18next": "^18.0.4",
+    "react-i18next": "^18.0.5",
     "react-native": "0.88.2",
     "react-native-css-interop": "^0.2.7",
     "react-native-gesture-handler": "~3.3.0",
