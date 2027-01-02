@@ -1,5 +1,5 @@
 import { useSQLiteContext } from 'expo-sqlite';
-import { Bell, BellOff } from 'lucide-react-native';
+import { Bell, BellOff } from '../ui/icons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';

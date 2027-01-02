@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router/js-tabs';
-import { BookA, BookOpen, House, MessageCircle, UserRound } from 'lucide-react-native';
+import { BookA, BookOpen, House, MessageCircle, UserRound } from '../../ui/icons';
 import { useTranslation } from 'react-i18next';
 
 import { usePalette } from '../../ui/theme';

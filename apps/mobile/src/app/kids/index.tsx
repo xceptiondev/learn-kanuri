@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Gamepad2, Library, Lock, Shapes, Sparkles } from 'lucide-react-native';
+import { Gamepad2, Library, Lock, Shapes, Sparkles } from '../../ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 

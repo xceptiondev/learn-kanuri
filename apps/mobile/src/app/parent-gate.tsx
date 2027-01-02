@@ -7,7 +7,7 @@ import { safeGateDestination } from '../profiles/guards';
 import { checkAnswer, createChallenge, type GateState, initialGateState } from '../profiles/parentGate';
 import { unlockGate } from '../profiles/session';
 import { secureRandomInt } from '../security/random';
-import { Lock } from 'lucide-react-native';
+import { Lock } from '../ui/icons';
 
 import { AppText, Button, Card, PageHero, Screen } from '../ui/components';
 import { usePalette } from '../ui/theme';

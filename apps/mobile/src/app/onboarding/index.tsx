@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ArrowRight, Clock, ShieldCheck, WifiOff } from 'lucide-react-native';
+import { ArrowRight, Clock, ShieldCheck, WifiOff } from '../../ui/icons';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
