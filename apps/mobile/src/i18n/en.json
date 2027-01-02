@@ -410,5 +410,28 @@
     "micDenied": "The app needs the microphone to record. You can allow it in your phone's settings.",
     "sendFailed": "Couldn't send it. Check your internet connection and try again.",
     "thanks": "Thank you! A reviewer will listen to your recording before it's shared."
+  },
+  "reminder": {
+    "section": "Daily reminder",
+    "toggle": "Remind me to practise",
+    "offSub": "Off. Turn on for one gentle reminder a day.",
+    "onAt": "Every day at {{time}}",
+    "timeLabel": "Reminder time",
+    "at": "Remind at {{time}}",
+    "title": "Time for a little Kanuri",
+    "body": "A few minutes of practice keeps your streak going.",
+    "channel": "Practice reminders",
+    "saved": "Reminder set for {{time}} every day.",
+    "off": "Reminder turned off.",
+    "denied": "Notifications are turned off for this app. You can allow them in your phone's settings.",
+    "failed": "Couldn't change the reminder. Please try again."
+  },
+  "legal": {
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "deleteInfo": "How to delete an account",
+    "opensBrowser": "Opens in your browser",
+    "readPrivacy": "Read the privacy policy",
+    "readTerms": "Read the full terms"
   }
 }

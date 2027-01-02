@@ -40,3 +40,17 @@ test('the page locks down scripts and connections', () => {
   const main = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
   assert.doesNotMatch(main, /innerHTML|sb_secret_|service_role/);
 });
+
+test('public pages are built, with unfilled details clearly marked', async () => {
+  const { execFileSync } = await import('node:child_process');
+  execFileSync('node', ['build.mjs'], { cwd: new URL('..', import.meta.url), stdio: 'pipe' });
+  for (const page of ['privacy.html', 'terms.html', 'delete-account.html']) {
+    const html = readFileSync(new URL(`../dist/${page}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(html, /\{\{/, `${page} has unreplaced fields`);
+    assert.match(html, /default-src 'none'/);
+    assert.doesNotMatch(html, /<script/);
+  }
+  const privacy = readFileSync(new URL('../dist/privacy.html', import.meta.url), 'utf8');
+  assert.match(privacy, /European Union/);
+  assert.match(privacy, /18/);
+});

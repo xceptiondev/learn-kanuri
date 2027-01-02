@@ -29,3 +29,30 @@ begin
   raise notice 'PASS P1 publisher (secret key) can do its job and no more';
 end $$;
 reset role;
+
+-- P2: staff list published clips and remove one with no report; deleting a
+-- staff account keeps their audit entries (actor left blank).
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000f0', false);
+select set_config('request.jwt.claims', '{"aal": "aal2"}', false);
+set role authenticated;
+do $$ begin
+  assert (select count(*) from public.staff_published_clips('K0009')) = 1, 'P2a published clip not listed';
+  perform public.staff_resolve_clip((select clip_id from public.staff_published_clips('K0009')), 'remove', 'test clip');
+  assert (select count(*) from public.staff_published_clips('K0009')) = 0, 'P2b clip not removed';
+end $$;
+reset role;
+select set_config('request.jwt.claims', '', false);
+set role authenticated;
+do $$ begin
+  begin perform * from public.staff_published_clips(); raise exception 'P2 FAIL listed without second factor';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+do $$
+declare n bigint := (select count(*) from public.moderation_actions where actor_id = '00000000-0000-0000-0000-0000000000f0');
+begin
+  assert n > 0, 'P2c no staff entries to keep';
+  delete from auth.users where id = '00000000-0000-0000-0000-0000000000f0';
+  assert (select count(*) from public.moderation_actions where actor_id is null) >= n, 'P2d audit entries lost';
+  raise notice 'PASS P2 staff manage published clips; staff accounts can be deleted, audit log kept';
+end $$;

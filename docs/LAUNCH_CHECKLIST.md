@@ -13,7 +13,9 @@ Things that can't be done yet or need the owner. Tick them off as they're done.
   <p>If you didn't ask for this, you can ignore this email.</p>
   ```
   Until then, sign in by pasting the email's *Log In* link into the app (Account and sync → "No code in the email?").
-- [ ] Web page for account deletion and the privacy policy (Google Play requires a deletion URL) — Phase 7.
+- [x] Web pages for privacy, terms and account deletion (Phase 7, GitHub Pages).
+- [ ] Fill in `admin/legal.json` (who is responsible, contact email, effective date) and have the policy and terms reviewed.
+- [ ] Optionally move the pages to your own domain and set `EXPO_PUBLIC_LEGAL_URL` in the build.
 
 ## Supabase
 - [ ] Pro plan before launch (free projects pause after 7 days idle).

@@ -28,3 +28,9 @@ audio { width: 100%; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .setup img { background: #fff; padding: 8px; border-radius: 8px; }
+.doc { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+.doc h1 { font-size: 1.6em; }
+.doc h2 { font-size: 1.2em; margin-top: 1.6em; }
+.doc li { margin: 0.3em 0; }
+mark.todo { background: #ffe08a; color: #1b1740; padding: 0 4px; border-radius: 4px; }
+a { color: var(--accent); }

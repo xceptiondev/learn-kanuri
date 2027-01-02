@@ -26,6 +26,7 @@ import {
   sendRecording,
 } from '../../community/api';
 import { kanuriOf } from '../../content/display';
+import { openLegal } from '../../legal/links';
 import { type Entry, getEntry } from '../../content/entries';
 import { useProfiles } from '../../profiles/ProfileContext';
 import { AppText, Button, Card, PageHero, Screen } from '../../ui/components';
@@ -181,6 +182,9 @@ export default function RecordScreen() {
               {`• ${t(`record.agreement.${k}`)}`}
             </AppText>
           ))}
+          <Pressable testID="record-terms-link" accessibilityRole="link" accessibilityLabel={t('legal.readTerms')} onPress={() => void openLegal('terms')} className="min-h-[44px] justify-center">
+            <AppText className="font-bold text-indigo-700 underline dark:text-gold-400">{t('legal.readTerms')}</AppText>
+          </Pressable>
           <AppText variant="small" className="pt-2">
             {t('record.creditLabel')}
           </AppText>

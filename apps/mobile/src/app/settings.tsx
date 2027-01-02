@@ -1,13 +1,15 @@
 import Constants from 'expo-constants';
 import { Redirect, router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { Check, Info, Languages, ShieldCheck, Type, Users } from 'lucide-react-native';
+import { Check, FileText, Info, Languages, ShieldCheck, Trash2, Type, Users } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { setSetting } from '../db/schema';
 import { SUPPORTED_LANGUAGES, type UiLanguage } from '../i18n';
+import { openLegal } from '../legal/links';
 import { useGateRedirect } from '../profiles/useGuard';
+import { ReminderSettings } from '../reminders/ReminderSettings';
 import { AppText, Card, ListGroup, ListRow, PageHero, Screen, SectionTitle } from '../ui/components';
 import { usePalette } from '../ui/theme';
 
@@ -51,6 +53,9 @@ export default function Settings() {
         <ListRow icon={Type} title={t('settings.scriptTest')} subtitle={t('settings.scriptTestSub')} onPress={() => router.push('/script-test')} />
       </ListGroup>
 
+      <SectionTitle>{t('reminder.section')}</SectionTitle>
+      <ReminderSettings />
+
       <SectionTitle>{t('settings.about')}</SectionTitle>
       <Card>
         <View className="flex-row items-center gap-3">
@@ -61,6 +66,20 @@ export default function Settings() {
         </View>
         <AppText variant="muted">{t('settings.privacy')}</AppText>
       </Card>
+      <ListGroup>
+        <ListRow testID="open-privacy" icon={ShieldCheck} title={t('legal.privacy')} subtitle={t('legal.opensBrowser')} onPress={() => void openLegal('privacy')} />
+        <View className="mx-4 h-px bg-sand-200 dark:bg-indigo-700" />
+        <ListRow testID="open-terms" icon={FileText} title={t('legal.terms')} subtitle={t('legal.opensBrowser')} onPress={() => void openLegal('terms')} />
+        <View className="mx-4 h-px bg-sand-200 dark:bg-indigo-700" />
+        <ListRow
+          testID="open-delete-info"
+          icon={Trash2}
+          tone="clay"
+          title={t('legal.deleteInfo')}
+          subtitle={t('legal.opensBrowser')}
+          onPress={() => void openLegal('delete-account')}
+        />
+      </ListGroup>
       <View className="flex-row items-center justify-center gap-2">
         <Info size={14} color={p.textMuted} />
         <AppText variant="small">{t('settings.version', { version: Constants.expoConfig?.version ?? '' })}</AppText>

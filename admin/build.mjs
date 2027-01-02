@@ -30,6 +30,30 @@ await build({
   legalComments: 'none',
 });
 await copyFile(join(here, 'src', 'index.html'), join(out, 'index.html'));
+
+// Public pages (privacy policy, terms, account deletion): the owner's details
+// come from legal.json; anything not filled in yet is shown as a highlighted note.
+const legal = JSON.parse(await readFile(join(here, 'legal.json'), 'utf8'));
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const missing = [];
+const fill = (html) =>
+  html.replace(/\{\{(controller|contactEmail|effectiveDate|country)\}\}/g, (_, k) => {
+    const v = typeof legal[k] === 'string' ? legal[k].trim() : '';
+    if (!v) {
+      missing.push(k);
+      return `<mark class="todo">[to be filled: ${k}]</mark>`;
+    }
+    if (k === 'contactEmail') {
+      if (!/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(v)) throw new Error('legal.json contactEmail is not an email address');
+      return `<a href="mailto:${esc(v)}">${esc(v)}</a>`;
+    }
+    return esc(v);
+  });
+for (const page of await readdir(join(here, 'src', 'legal'))) {
+  if (!page.endsWith('.html')) continue;
+  await writeFile(join(out, page), fill(await readFile(join(here, 'src', 'legal', page), 'utf8')));
+}
+if (missing.length) console.warn(`legal pages: not filled in yet: ${[...new Set(missing)].join(', ')}`);
 await copyFile(join(here, 'src', 'styles.css'), join(out, 'styles.css'));
 await writeFile(join(out, '.nojekyll'), '');
 console.log(`built admin site from ${packs.at(-1)} (${Object.keys(entries).length} words)`);
