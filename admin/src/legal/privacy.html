@@ -12,7 +12,7 @@
     <main class="doc">
       <p class="small"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="delete-account.html">Delete your account</a></p>
       <h1>Learn Kanuri — Privacy policy</h1>
-      <p class="small">Effective: {{effectiveDate}} · Draft for review before launch</p>
+      <p class="small">Effective: {{effectiveDate}}</p>
 
       <h2>Who we are</h2>
       <p>Learn Kanuri is a free app for learning the Kanuri language. It is run by {{controller}} ("we"), who decides how your information is used. Contact us about privacy or anything on this page at {{contactEmail}}.</p>
@@ -28,7 +28,15 @@
       </ul>
 
       <h2>Without an account</h2>
-      <p>The learner profiles you create (a nickname, a picture and an age group), your progress, saved words and settings are stored <strong>only on your phone</strong>. We never receive them. Uninstalling the app or removing a learner deletes them.</p>
+      <p>The learner profiles you create (a nickname, a picture and an age group), your progress, saved words and settings (including the optional daily reminder) are stored <strong>only on your phone</strong>. We never receive them. Uninstalling the app or removing a learner deletes them.</p>
+
+      <h2>Phone permissions</h2>
+      <ul>
+        <li><strong>Internet</strong>: to sign in, sync your progress and play community recordings. Everything else works offline.</li>
+        <li><strong>Microphone</strong>: only when you tap <em>Start recording</em> to record a word for the community. The app asks first, and never records in the background.</li>
+        <li><strong>Notifications</strong>: only if you turn on the daily reminder. The reminder is set on your phone; no message comes from our servers.</li>
+      </ul>
+      <p>The app does not use your location, contacts, camera, photos or files.</p>
 
       <h2>With an account (adults only)</h2>
       <p>When you make an account we keep:</p>
@@ -64,7 +72,7 @@
       <p>You can withdraw your consent at any time by deleting your account.</p>
 
       <h2>Where your information is kept and who helps us</h2>
-      <p>Account data and recordings are stored by <strong>Supabase</strong>, our database and sign-in provider, on servers in the <strong>European Union</strong>. This means your information leaves {{country}}. We do this with your consent and will rely on a data processing agreement with Supabase that protects it. Our public web pages (like this one) are hosted by GitHub, which may keep standard web server logs. We share your information with no one else, except where the law requires it.</p>
+      <p>Account data and recordings are stored by <strong>Supabase</strong>, our database and sign-in provider, on servers in the <strong>European Union</strong>. This means your information leaves {{country}}. We do this with your consent and will rely on a data processing agreement with Supabase that protects it. When the app syncs or plays a community recording, Supabase's servers see your phone's internet address, as any website does, as part of normal operation. Our public web pages (like this one) are hosted by GitHub, which may keep standard web server logs. We share your information with no one else, except where the law requires it.</p>
 
       <h2>How long we keep it</h2>
       <ul>
@@ -77,7 +85,7 @@
       <h2>Your rights</h2>
       <ul>
         <li><strong>See your data</strong>: in the app, Profile → Account and sync → Download my data.</li>
-        <li><strong>Delete your account</strong>: in the app, Profile → Account and sync → Delete my account, or see <a href="delete-account.html">delete your account</a>. This deletes your account, progress and recordings straight away.</li>
+        <li><strong>Delete your account</strong>: in the app, Profile → Account and sync → Delete my account, or see <a href="delete-account.html">delete your account</a>. Your account, progress and recordings are removed straight away; the recording files are erased from storage shortly after.</li>
         <li><strong>Correct or ask about your data</strong>: email {{contactEmail}}.</li>
         <li><strong>Complain</strong>: you can complain to the Nigeria Data Protection Commission (NDPC) if you are unhappy with how we handle your information.</li>
       </ul>

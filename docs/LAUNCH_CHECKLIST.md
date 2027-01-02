@@ -14,7 +14,8 @@ Things that can't be done yet or need the owner. Tick them off as they're done.
   ```
   Until then, sign in by pasting the email's *Log In* link into the app (Account and sync → "No code in the email?").
 - [x] Web pages for privacy, terms and account deletion (Phase 7, GitHub Pages).
-- [ ] Fill in `admin/legal.json` (who is responsible, contact email, effective date) and have the policy and terms reviewed.
+- [x] Fill in `admin/legal.json`: Umar Muhammad Mukhtar, learnkanuri@gmail.com, in effect from 2 January 2027.
+- [ ] Have the privacy policy and terms reviewed by a lawyer (NDPA).
 - [ ] Optionally move the pages to your own domain and set `EXPO_PUBLIC_LEGAL_URL` in the build.
 
 ## Supabase
