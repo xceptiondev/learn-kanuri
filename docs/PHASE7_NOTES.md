@@ -6,7 +6,7 @@
   - `https://xceptiondev.github.io/learn-kanuri/terms.html`
   - `https://xceptiondev.github.io/learn-kanuri/delete-account.html` ← the URL Google Play asks for ("account deletion" in the Data safety form)
 - The owner's details come from `admin/legal.json` (who is responsible, contact email, effective date). Until filled, the pages show highlighted "to be filled" notes and the build prints a warning.
-- The pages describe what the code actually does (accounts adults only, what is synced, recordings reviewed then published, EU storage, deletion cascade, no ads in this version). **Update them before adding ads (Phase 8) or any new data use.** They are drafts: have them reviewed (NDPA) before launch.
+- The pages describe what the code actually does (accounts adults only, what is synced, recordings reviewed then published, EU storage, deletion cascade, no ads in this version). **Update them before adding ads (Phase 8) or any new data use.** In effect from 2 January 2027 (run by Umar Muhammad Mukhtar, contact learnkanuri@gmail.com). Still to do before launch: a lawyer's review against the NDPA, and Supabase's DPA.
 - Linked from the app: Settings → About (privacy, terms, how to delete), the account sign-up notice, and the contributor agreement.
 
 ## Daily practice reminder
