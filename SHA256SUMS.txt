@@ -1,0 +1,1 @@
+cd5c75380c3076c2215d3bca7dd30d42fb33fb955cdefe8939d1791461429a53  ../out/learn-kanuri-preview-a16df2c.apk
